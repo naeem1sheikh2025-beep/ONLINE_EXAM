@@ -19,6 +19,19 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "./",
+  "description": "অনলাইন পরীক্ষা, প্র্যাকটিস আর English শেখা: SSC, HSC, Admission, BCS",
+  "orientation": "portrait",
+  "categories": [
+    "education"
+  ],
+  "prefer_related_applications": false
 }
