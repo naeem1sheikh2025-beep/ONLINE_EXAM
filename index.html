@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<script>window.OE_API = "https://script.google.com/macros/s/AKfycbweMTlT4-DRRE_hBfyLnmlXX1To4i_xyo6DvSHmblneI3YjzykM4g5yD1MTSgkhK8JJ/exec";</script>
+<script src="config.js"></script>
+<script>window.OE_API = window.OE_API || "https://script.google.com/macros/s/AKfycbxo747GJMetph_m6hf0SR21TMN9Q5OlNiz5VUYmIDULhbzY0OVwNUXSC79uRiP9GAo1/exec";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="icon-192.png">
@@ -435,6 +436,11 @@ details.card summary{cursor:pointer;list-style:none}details.card summary::-webki
 .lbr .av,.lbr .av.sm,.lbme .av{width:48px;height:48px;border-radius:14px;font-size:26px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),0 2px 6px rgba(0,0,0,.08)}.pod .av.big{width:64px;height:64px;border-radius:18px;font-size:36px;box-shadow:0 3px 10px rgba(0,0,0,.12)}.pod.p1 .av.big{width:74px;height:74px;font-size:42px;outline:3px solid #f59e0b;outline-offset:2px}.lb .lbr{grid-template-columns:30px 52px 1fr auto}.lb .lbr .av{grid-row:span 2}.lb .lbr .small{grid-column:3}.lb .lbp{grid-column:4;background:#ccfbf1;color:#0f766e;border-radius:999px;padding:3px 10px;font-size:13px}
 @media (max-width:640px){.xv #sects{display:flex;overflow-x:auto;gap:8px;margin-bottom:10px;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.xv #sects::-webkit-scrollbar,#subs::-webkit-scrollbar{display:none}.xv #sects .sect{flex:none;padding:7px 12px 7px 8px;gap:8px;border-radius:14px;box-shadow:none}.xv #sects .sect i{width:30px;height:30px;font-size:16px;border-radius:10px}.xv #sects .sect b{font-size:14px;white-space:nowrap}.xv #sects .sect small{font-size:11.5px;white-space:nowrap}#subs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 10px;margin:0 0 14px}#subs .subc,#subs .subs-h{flex:none;white-space:nowrap}}
 .lift:not(.xv) #subs,.lift:not(.xv) #examBox,.lift:not(.xv) .examOnly,.lift.xv .homeOnly{display:none}.lift:not(.xv) .sect.on{border-color:var(--line);background:var(--paper)}.xvhint{margin:-10px 0 10px}.xvbar{margin-bottom:6px}
+#app.pgin{animation:pgin .24s ease-out}@keyframes pgin{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}.btn:active,.tool:active,.sect:active,.subc:active,.pill:active,.snav-bot button:active{transform:scale(.97)}.btn,.tool,.sect,.subc{-webkit-tap-highlight-color:transparent}@media (prefers-reduced-motion:reduce){#app.pgin{animation:none}}
+.homeOnly .tgrp{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px 14px 12px;box-shadow:var(--shadow)}.homeOnly .tgh{margin-bottom:10px}.homeOnly .tgh h3{font-size:17px}.homeOnly .tgrp .tools{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))!important;gap:6px}.homeOnly .tgrp .tool{align-items:center;text-align:center;border:0;box-shadow:none;background:transparent;padding:8px 4px;gap:4px;border-radius:14px}.homeOnly .tgrp .tool:hover{background:var(--tint);transform:none}.homeOnly .tgrp .tool i{width:54px;height:54px;border-radius:17px;font-size:28px;margin:0 0 2px;box-shadow:0 3px 10px rgba(15,60,70,.1)}.homeOnly .tgrp .tool b{font-size:12.5px;line-height:1.25}.homeOnly .tgrp .tool small{display:none}.homeOnly .tgrp .tool:nth-child(6n+1) i{background:#dbeafe}.homeOnly .tgrp .tool:nth-child(6n+2) i{background:#dcfce7}.homeOnly .tgrp .tool:nth-child(6n+3) i{background:#fef3c7}.homeOnly .tgrp .tool:nth-child(6n+4) i{background:#fce7f3}.homeOnly .tgrp .tool:nth-child(6n+5) i{background:#ede9fe}.homeOnly .tgrp .tool:nth-child(6n) i{background:#ccfbf1}@media (min-width:641px){.homeOnly .tgrp .tool small{display:block;font-size:12px}}
+.ewotd{margin-top:6px;font-size:14px}.ewotd .say{padding:0 4px}.etabs.emain{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 8px}.etabs.emain .tab{background:var(--paper);border:1.5px solid var(--line);box-shadow:var(--shadow);padding:12px 8px;font-size:14.5px;font-weight:700;border-radius:14px;text-align:center;justify-content:center}.emore{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:0 0 14px}.emore summary{cursor:pointer;font-weight:600;color:var(--teal2);font-size:14px}.emore .egb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#ePane .stats{grid-template-columns:repeat(4,1fr)!important;gap:6px}#ePane .stats .stat{padding:8px 4px;text-align:center}#ePane .stats .stat b{font-size:18px}#ePane .stats .stat span{font-size:11px}@media (min-width:700px){.etabs.emain{grid-template-columns:repeat(4,1fr)}}
+.av.avc{background:#fff;border-radius:16px;overflow:hidden;padding:0;border:2px solid #1f2937;box-shadow:0 2px 0 #1f2937}.av.avc svg{width:100%;height:100%;display:block}.lbr .av.avc,.lbme .av.avc{width:52px;height:52px;border-radius:14px}.pod .av.avc.big{width:66px;height:66px;border-radius:18px}.pod.p1 .av.avc.big{width:76px;height:76px}.card.me .av.avc,.phead .av.avc{border-radius:18px}.ctwrap{display:flex;gap:14px;align-items:center;margin:10px 0 6px}.ctprev{width:120px;height:120px;border:2.5px solid #1f2937;border-radius:26px;background:#fff;overflow:hidden;box-shadow:0 3px 0 #1f2937;flex:none}.ctprev svg{width:100%;height:100%}.ctside{display:flex;flex-direction:column;gap:8px}.ctrow{margin:10px 0 0}.ctrow>b{font-size:13.5px;display:block;margin-bottom:6px}.ctopts{display:flex;flex-wrap:wrap;gap:6px}.ctdot{width:32px;height:32px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer}.ctdot.on{box-shadow:0 0 0 3px var(--teal2)}.ctpic{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:4px;cursor:pointer;width:64px}.ctpic.on{border-color:var(--teal2);background:var(--tint)}.ctmini{width:44px;height:44px;border-radius:10px;overflow:hidden;background:#fff;display:block}.ctmini svg{width:100%;height:100%}.ctpic small{font-size:11px}.avtabs{margin:8px 0 4px}.emochips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.emoc{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:2px 6px;font-size:16px;cursor:pointer}
+.stbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin:-6px 0 14px;border:1.5px solid var(--line)}.stbar .stl{display:flex;gap:10px;align-items:center}.stdot{width:14px;height:14px;border-radius:50%;background:#cbd5e1;flex:none;box-shadow:0 0 0 4px #f1f5f9}.stbar.on{border-color:#f472b6;background:linear-gradient(135deg,#fff1f7,#fff)}.stbar.on .stdot{background:#ec4899;box-shadow:0 0 0 4px #fce7f3;animation:stpulse 1.6s infinite}@keyframes stpulse{50%{box-shadow:0 0 0 8px rgba(236,72,153,.12)}}.stbar.on .stgo{background:#64748b}.room .rmh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.room h3{margin:0}.rlive{font-size:13px;font-weight:600;color:#be185d;display:flex;align-items:center;gap:6px}.rlive i{width:9px;height:9px;border-radius:50%;background:#ec4899;animation:stpulse 1.6s infinite}.rrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1.5px dashed var(--line)}.rrow:last-of-type{border-bottom:0}.rrow .av{width:58px!important;height:58px!important;border-radius:16px!important;font-size:30px;flex:none}.rmid{flex:1;min-width:0;display:flex;flex-direction:column}.rmid b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rmid span{font-size:17px;font-weight:600;color:#334155}.rbad{border:0;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;color:#fff;white-space:nowrap;font-family:inherit}.rbad.stud{background:#ec4899}.rbad.ping{background:#3b82f6;cursor:pointer}.rbad.ping:disabled{background:#94a3b8}.rrow.rme{background:#fefce8;border-radius:14px;padding:12px 8px}
 </style>
 </head>
 <body>
@@ -553,6 +559,7 @@ return new Promise((res, rej) => setTimeout(() => { try { res(JSON.parse(JSON.st
 }
 window.addEventListener('offline', () => toast('📶 ইন্টারনেট সংযোগ নেই'));
 window.addEventListener('online', () => toast('✅ ইন্টারনেট ফিরে এসেছে'));
+window.addEventListener('online', () => toast('✅ ইন্টারনেট ফিরে এসেছে'));
 new MutationObserver(() => { document.querySelectorAll('.tabs').forEach(t => { const on = t.querySelector('.tab.on'); if (on && t.scrollWidth > t.clientWidth && !t._seen) { t._seen = 1; t.scrollLeft = Math.max(0, on.offsetLeft - 12); } }); }).observe(document.getElementById('app'), { childList: true, subtree: true });
 const DEMO = (() => {
 let cache = null;
@@ -590,6 +597,9 @@ getPdfQuestions: id => { const p = (load().pdfs || []).find(x => x.id === id); i
 detectChapters: (pw, m) => { auth(pw); const N = m.total, s = Math.max(3, Math.floor(N / 4)); return { total: N, chapters: [1, 2, 3].map(i => ({ t: 'অধ্যায় ' + i + ': ডেমো অধ্যায় ' + i, a: 2 + (i - 1) * s })) }; },
 setAvatar: (roll, token, key) => { const d = load(); const s = (d.students || []).find(x => x.roll.toLowerCase() === String(roll).toLowerCase()); if (!s) throw new Error('আগে প্রোফাইলে লগইন করো।'); s.avatar = key; save(d); return key; },
 myRank: (roll) => ({ rank: 3, of: 12, pts: 48, n: 4, avg: 72, next: 6 }),
+studyPing: () => ({ k: 'me', pings: [] }),
+studyRoom: () => ({ me: 'me', list: [{ k: 'x1', name: 'রহিম', av: 'c01201050', m: 95, on: true }, { k: 'x2', name: 'সুমি 🌸', av: 'c37310240', m: 40, on: false }, { k: 'x3', name: 'করিম', av: '', m: 0, on: false }] }),
+studyNudge: () => true,
 smsConf: pw => { const d = auth(pw); return { on: !!d.smsUrl, host: d.smsUrl ? (d.smsUrl.match(/^https?:\/\/([^\/?]+)/) || [, ''])[1] : '', sentToday: 0 }; },
 setSmsConf: (pw, u) => { const d = auth(pw); if (u && (!/^https?:\/\//.test(u) || !u.includes('{number}') || !u.includes('{message}'))) throw new Error('লিংকটা http দিয়ে শুরু হতে হবে, আর ভেতরে {number} আর {message} থাকতে হবে।'); d.smsUrl = u || ''; save(d); return DEMO.smsConf(pw); },
 testSms: (pw, ph) => { auth(pw); if (!/^01\d{9}$/.test(ph)) throw new Error('সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)।'); return true; },
@@ -708,7 +718,7 @@ return { score: r.score, percent: r.percent };
 
 /* ---------- small UI helpers ---------- */
 function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2400); }
-function modal(html, wide) { modalRoot.innerHTML = '<div class="modal"><div class="card' + (wide ? ' wide' : '') + '">' + html + '</div></div>'; return modalRoot.firstChild; }
+function modal(html, wide) { if (!modalRoot.firstChild && mode === 'student' && !NAV_POP) { try { history.pushState({ oe: NAV_ON, m: 1 }, ''); } catch (e) {} } modalRoot.innerHTML = '<div class="modal"><div class="card' + (wide ? ' wide' : '') + '">' + html + '</div></div>'; return modalRoot.firstChild; }
 function closeModal() { modalRoot.innerHTML = ''; }
 function loading(msg) { app.innerHTML = '<div class="lift paper"><div class="card skel"><i style="width:55%"></i><i></i><i style="width:80%"></i><i style="width:65%"></i><p class="small mute" style="margin:10px 0 0">' + esc(msg || 'লোড হচ্ছে…') + '</p></div></div>'; }
 function copyText(text) {
@@ -802,6 +812,8 @@ function setMe(m) { store.set('me', m); paintNav(); }
 let NAV_ON = 'home';
 const NAV_ITEMS = () => [['home', '🏠', 'Home'], ['exams', '📝', 'পরীক্ষা'], F().courseOn ? ['course', '🎓', 'Course'] : null, F().pdfOn ? ['pdf', '📚', 'PDF'] : null, F().engOn ? ['english', '🇬🇧', 'English'] : null, SITE.aiOn && F().aiChat ? ['ai', '🤖', 'AI'] : null, ['teacher', '👨‍🏫', 'Teacher'], ['profile', '👤', getMe().name ? getMe().name.split(/\s+/)[0] : 'Profile']].filter(Boolean);
 function paintNav(k) {
+if (k && k !== NAV_ON && !NAV_POP && mode === 'student') { try { history.pushState({ oe: k }, ''); } catch (e) {} }
+if (k && k !== NAV_ON) { app.classList.remove('pgin'); void app.offsetWidth; app.classList.add('pgin'); }
 if (k) NAV_ON = k;
 fabSync();
 const items = NAV_ITEMS();
@@ -831,6 +843,19 @@ app.innerHTML = '<div class="lift paper"><div class="card gate">' +
 const r = document.getElementById('gtR'); if (r) r.onclick = async () => { r.disabled = true; r.textContent = '⏳ চেক করছি…'; const m = await gateRefresh(); if (gateOK()) { confetti(); toast('🎉 শিক্ষক Accept করেছেন! স্বাগতম, ' + m.name); navGo(from || 'home'); } else { r.disabled = false; r.textContent = '🔄 আবার চেক করো'; toast(m.status === 'rejected' ? 'গ্রহণ করা হয়নি' : 'এখনো অপেক্ষায় আছে'); } };
 const p = document.getElementById('gtP'); if (p) p.onclick = () => studentProfile();
 }
+/* ---------- phone "back" button: goes to the previous page inside the site (closes a popup first) ---------- */
+let NAV_POP = false;
+try { history.replaceState({ oe: 'home' }, ''); } catch (e) {}
+window.addEventListener('popstate', e => {
+if (mode !== 'student' || !e.state || !e.state.oe) return;
+const back = { oe: NAV_ON };
+if (modalRoot && modalRoot.firstChild) { closeModal(); return; }
+if (cleanupExam) { try { history.pushState(back, ''); } catch (x) {} toast('আগে পরীক্ষা জমা দাও'); return; }
+const xb = document.getElementById('xvBack'); if (xb && document.querySelector('#app .lift.xv')) { NAV_POP = true; try { xb.click(); } finally { NAV_POP = false; } return; }
+const to = (e.state && e.state.oe) || 'home';
+if (to === NAV_ON) { history.back(); return; }
+NAV_POP = true; try { navGo(to); } finally { setTimeout(() => { NAV_POP = false; }, 0); }
+});
 function navGo(k) {
 if (cleanupExam) { toast('আগে পরীক্ষা জমা দাও'); return; }
 closeModal();
@@ -908,7 +933,7 @@ exams = exams.filter(x => secOn(secKey(x.section)));
 } catch (e) { app.innerHTML = '<div class="lift notice err">' + esc(e.message) + '</div>'; return; }
 const me = getMe();
 const meCard = me.name && me.roll
-? '<div class="card me">' + avHtml(me) + '<div class="who"><span class="small mute">স্বাগতম 👋</span><b>' + esc(me.name) + '</b><span class="small mute">Roll ' + esc(me.roll) + (me.cls ? ' · ' + esc(me.cls) : '') + (me.profile ? ' · ✓ Profile' : '') + '</span></div><div class="row"><button class="btn sm ghost" id="myProf">আমার প্রোফাইল</button><button class="btn sm ghost" id="chMe">অন্য রোল</button></div></div>'
+? '<div class="card me">' + avHtml(me) + '<div class="who"><span class="small mute">স্বাগতম 👋</span><b>' + esc(me.name) + '</b><span class="small mute">Roll ' + esc(me.roll) + (me.cls ? ' · ' + esc(me.cls) : '') + (me.profile ? ' · ✓ Profile' : '') + '</span></div><div class="row"><button class="btn sm ghost" id="myProf">আমার প্রোফাইল</button><button class="btn sm ghost" id="chMe">অন্য রোল</button></div></div>' + studyBarHtml(me)
 : '<form class="card" id="meF"><h3 style="margin-bottom:4px">তোমার নাম আর রোল লেখো</h3><p class="small mute" style="margin:0 0 14px">একবার লিখলেই হবে, এই ফোন/কম্পিউটারে মনে থাকবে। পরের পরীক্ষায় আর লিখতে হবে না।</p><div class="f2"><div><label for="sName">Your name</label><input type="text" id="sName" autocomplete="name" placeholder="তোমার নাম"></div>' +
 '<div><label for="sRoll">Roll / ID</label><input type="text" id="sRoll" placeholder="e.g. 101"></div></div><div class="row" style="margin-top:14px"><button class="btn">Save ✓</button><button type="button" class="btn ghost" id="myProf">প্রোফাইল / লগইন (optional)</button></div></form>';
 const notices = (SITE.notices || []).length ? '<div class="card notices"><h3>📢 নোটিশ বোর্ড</h3>' + SITE.notices.map(n => '<div class="nitem"><span class="small mute">' + esc(fmtTime(n.time)) + '</span><div>' + esc(n.text) + '</div></div>').join('') + '</div>' : '';
@@ -1049,11 +1074,11 @@ stopTimer(); await siteReady; paintNav(opts && opts.ai != null ? 'ai' : 'profile
 const me = getMe();
 hero('আমার প্রোফাইল', me.profile ? 'তোমার তথ্য আর সব পরীক্ষার রেজাল্ট এক জায়গায়।' : (F().approval ? 'নাম, রোল আর পাসওয়ার্ড দিয়ে ID খোলো। শিক্ষক Accept করলেই সব কিছু ব্যবহার করতে পারবে। পরে যেকোনো ফোন থেকে রোল + পাসওয়ার্ড দিয়ে লগইন করবে।' : 'প্রোফাইল বানানো ইচ্ছা করলে, না বানালেও পরীক্ষা দেওয়া যাবে। পাসওয়ার্ড দিয়ে যেকোনো ফোন থেকে লগইন করা যাবে।'), false);
 const fld = (id, label, val, type, ph) => '<div><label for="' + id + '">' + label + '</label><input type="' + (type || 'text') + '" id="' + id + '" value="' + esc(val || '') + '" placeholder="' + esc(ph || '') + '"' + (type === 'password' ? ' autocomplete="off"' : '') + '></div>';
-const form = (title, btn) => '<form class="card" id="pF"><h3 style="margin-bottom:14px">' + title + '</h3><div class="f2">' + fld('pName', 'নাম · Name *', me.name) + fld('pRoll', 'রোল · Roll *', me.roll, 'text', 'e.g. 101') + fld('pUser', '🔑 ইউজারনেম (ঐচ্ছিক, লগইনের জন্য)', me.user, 'text', 'e.g. rahim_27') + fld('pCls', 'ক্লাস / ব্যাচ', me.cls, 'text', 'e.g. HSC 2027') + fld('pSchool', 'স্কুল / কলেজ', me.school) + fld('pPhone', 'ফোন (optional)', me.phone, 'tel') + fld('pGName', '👪 অভিভাবকের নাম', me.gname, 'text', 'e.g. বাবা / মা') + fld('pGPhone', '👪 অভিভাবকের ফোন (WhatsApp)', me.gphone, 'tel', '01XXXXXXXXX') + fld('pGEmail', '👪 অভিভাবকের ইমেইল (রেজাল্ট যাবে)', me.gemail, 'email', 'optional') + fld('pPin', me.profile ? 'পাসওয়ার্ড (তোমার আগের পাসওয়ার্ড)' : 'নতুন পাসওয়ার্ড বানাও (৪ অক্ষর বা বেশি) *', '', 'password', '••••') + '</div>' +
+const form = (title, btn) => '<form class="card" id="pF"><h3 style="margin-bottom:14px">' + title + '</h3><div class="f2">' + fld('pName', 'নাম · Name * (চাইলে ইমোজিও দাও)', me.name).replace('</div>', '<div class="emochips">' + ['🌼', '🩺', '💙', '⭐', '🔥', '📚', '🎯', '💤', '🌙', '🦋'].map(x => '<button type="button" class="emoc" data-emo="' + x + '">' + x + '</button>').join('') + '</div></div>') + fld('pRoll', 'রোল · Roll *', me.roll, 'text', 'e.g. 101') + fld('pUser', '🔑 ইউজারনেম (ঐচ্ছিক, লগইনের জন্য)', me.user, 'text', 'e.g. rahim_27') + fld('pCls', 'ক্লাস / ব্যাচ', me.cls, 'text', 'e.g. HSC 2027') + fld('pSchool', 'স্কুল / কলেজ', me.school) + fld('pPhone', 'ফোন (optional)', me.phone, 'tel') + fld('pGName', '👪 অভিভাবকের নাম', me.gname, 'text', 'e.g. বাবা / মা') + fld('pGPhone', '👪 অভিভাবকের ফোন (WhatsApp)', me.gphone, 'tel', '01XXXXXXXXX') + fld('pGEmail', '👪 অভিভাবকের ইমেইল (রেজাল্ট যাবে)', me.gemail, 'email', 'optional') + fld('pPin', me.profile ? 'পাসওয়ার্ড (তোমার আগের পাসওয়ার্ড)' : 'নতুন পাসওয়ার্ড বানাও (৪ অক্ষর বা বেশি) *', '', 'password', '••••') + '</div>' +
 '<p class="small mute" style="margin:10px 0 0">পাসওয়ার্ড মনে রাখো। অন্য ফোন থেকে রোল বা ইউজারনেম + পাসওয়ার্ড দিয়ে প্রোফাইল খুলতে পারবে। পাসওয়ার্ড ভুলে গেলে শিক্ষককে বলো।</p><div id="pErr" class="notice err hide" style="margin-top:12px"></div><div class="row" style="margin-top:14px"><button class="btn warm">' + btn + '</button><button type="button" class="btn ghost" id="pBack">← Back</button></div></form>';
 let html = '<div class="lift paper">';
 if (me.profile) {
-html += '<div class="card me phead" style="margin-bottom:14px"><button type="button" class="avedit" id="pAv" title="অ্যাভাটার বদলাও">' + avHtml(me) + '<span>✏️</span></button><div class="who"><b>' + esc(me.name) + '</b><span class="small mute">Roll ' + esc(me.roll) + (me.user ? ' · @' + esc(me.user) : '') + [me.cls, me.school].filter(Boolean).map(v => ' · ' + esc(v)).join('') + '</span>' + (me.avatar ? '' : '<span class="small" style="display:block;color:var(--teal2)">👈 ছবিতে চেপে নিজের অ্যাভাটার বেছে নাও</span>') + '</div><div class="row"><button class="btn sm ghost" id="pEdit">Edit</button><button class="btn sm danger" id="pOut">Log out</button></div></div><div id="pEditBox" class="hide" style="margin-bottom:18px">' + form('প্রোফাইল এডিট', 'Save') + '</div>';
+html += '<div class="card me phead" style="margin-bottom:14px"><button type="button" class="avedit" id="pAv" title="অ্যাভাটার বদলাও">' + avHtml(me) + '<span>✏️</span></button><div class="who"><b>' + esc(me.name) + '</b><span class="small mute">Roll ' + esc(me.roll) + (me.user ? ' · @' + esc(me.user) : '') + [me.cls, me.school].filter(Boolean).map(v => ' · ' + esc(v)).join('') + '</span>' + (me.avatar ? '' : '<span class="small" style="display:block;color:var(--teal2)">👈 ছবিতে চেপে নিজের অ্যাভাটার বেছে নাও</span>') + '</div><div class="row"><button class="btn sm ghost" id="pEdit">Edit</button><button class="btn sm danger" id="pOut">Log out</button></div></div>' + studyBarHtml(me) + '<div id="pEditBox" class="hide" style="margin-bottom:18px">' + form('প্রোফাইল এডিট', 'Save') + '</div>';
 } else {
 html += (F().profiles ? form('নতুন প্রোফাইল বানাও', 'প্রোফাইল Save করো') : '<div class="card notice">নতুন প্রোফাইল বানানো এখন বন্ধ। আগের প্রোফাইল থাকলে নিচে লগইন করো।</div><form id="pF" class="hide"></form>') + '<form class="card" id="lgF" style="margin-top:18px"><h3 style="margin-bottom:12px">আগেই প্রোফাইল আছে? লগইন করো</h3><div class="f2">' + fld('lRoll', 'রোল বা ইউজারনেম', '', 'text', 'e.g. 101 বা rahim_27') + fld('lPin', 'পাসওয়ার্ড / পিন', '', 'password') + '</div><div id="lErr" class="notice err hide" style="margin-top:12px"></div><button class="btn" style="margin-top:14px">Log in</button></form>';
 }
@@ -1062,7 +1087,7 @@ const pp = k => me.profile ? '<div class="ppane' + (k === ptCur ? '' : ' hide') 
 if (me.profile) html += ptabsHtml(PTABS.some(t => t[0] === ptCur) ? ptCur : 'home') + '<div class="pexam">' + examBtnHtml(store.get('exams', []).filter(x => secOn(secKey(x.section)))) + '</div>';
 html += pp('home') + '<div id="coachBox" style="margin-bottom:18px"></div>';
 if (me.roll) html += achievementsHtml();
-if (me.profile) html += ppEnd() + pp('friend') + '<div class="sec"><h2>🤝 তোমার পড়ার বন্ধু</h2></div><div id="friendBox"></div>' + ppEnd() + pp('lb') + '<div id="lbMine"></div>' + ppEnd() + pp('ai');
+if (me.profile) html += ppEnd() + pp('friend') + '<div class="sec"><h2>🤝 তোমার পড়ার বন্ধু</h2></div><div id="friendBox"></div>' + ppEnd() + pp('lb') + '<div id="roomBox"></div><div id="lbMine"></div>' + ppEnd() + pp('ai');
 html += '<div class="sec" id="aiSec"><h2>🤖 AI পড়ার সহায়ক</h2></div><p class="mute small" style="margin:-8px 0 12px">পড়ার যেকোনো প্রশ্ন বাংলা বা English এ লেখো, AI সহজ করে বুঝিয়ে দেবে।</p><div id="aiBox"></div>';
 html += ppEnd() + pp('res') + (me.roll ? '<div class="sec"><h2>আমার সব রেজাল্ট</h2></div><div class="card" id="pRes"><p class="mute small">Loading…</p></div>' : '') + ppEnd() + '</div>';
 app.innerHTML = html;
@@ -1071,6 +1096,7 @@ const ed = document.getElementById('pEdit'); if (ed) ed.onclick = () => document
 coachCard(me, document.getElementById('coachBox'));
 if (me.profile) { wirePtabs(me); const pav = document.getElementById('pAv'); if (pav) pav.onclick = () => avatarModal(() => studentProfile({ tab: store.get('ptab', 'home') })); }
 const lo = document.getElementById('pOut'); if (lo) lo.onclick = () => { setMe({ name: '', roll: '' }); toast('Logged out'); studentHome(); };
+document.getElementById('pF').addEventListener('click', ev => { const b = ev.target.closest('[data-emo]'); if (!b) return; const n = document.getElementById('pName'); if (n && n.value.length < 70) { n.value = n.value.replace(/\s+$/, '') + ' ' + b.dataset.emo; n.focus(); } });
 document.getElementById('pF').onsubmit = async ev => {
 ev.preventDefault(); const er = document.getElementById('pErr'), btn = ev.target.querySelector('button'); er.classList.add('hide');
 const v = id => document.getElementById(id).value.trim();
@@ -1100,20 +1126,86 @@ if (pr) { try { pr.innerHTML = await myResultsHtml(me.roll); wireReview(pr, me.r
 /* ---------- 👤 profile extras: ready-made avatars, AI friend, leaderboard ---------- */
 const AVATARS = [['🦁', '#fde68a'], ['🐯', '#fed7aa'], ['🐼', '#e5e7eb'], ['🦊', '#ffedd5'], ['🐨', '#e0e7ff'], ['🐸', '#dcfce7'], ['🦉', '#fef3c7'], ['🐬', '#cffafe'], ['🦄', '#fce7f3'], ['🐝', '#fef9c3'], ['🐧', '#dbeafe'], ['🐢', '#d1fae5'],
 ['🚀', '#ede9fe'], ['⭐', '#fef3c7'], ['🌸', '#fce7f3'], ['⚽', '#e0f2fe'], ['🏏', '#dcfce7'], ['🎨', '#fae8ff'], ['📚', '#e0e7ff'], ['🧠', '#ffe4e6'], ['🌙', '#e0e7ff'], ['🔥', '#ffedd5'], ['🍀', '#dcfce7'], ['🎧', '#f1f5f9']];
+/* ---------- 🧑 cartoon avatars (our own simple drawings, made from 8 choices) ---------- */
+const CT = {
+skin: ['#fde3cc', '#f5cba7', '#e5ad84', '#c68c5f', '#8d5a3b'],
+hairC: ['#1f1a17', '#4a2c1d', '#8a4b22', '#c26a2b', '#7a7a7a'],
+cloth: ['#f59e0b', '#ef4444', '#3b82f6', '#10b981', '#8b5cf6', '#ec4899'],
+phone: [null, '#e11d48', '#2563eb', '#27272a'],
+hairN: ['ছোট', 'খাড়া', 'সাইড', 'বব', 'লম্বা', 'ঢেউ', 'খোঁপা', 'হিজাব'],
+glassN: ['নেই', 'গোল', 'চৌকো'], phoneN: ['নেই', 'লাল', 'নীল', 'কালো'], clothN: ['টি-শার্ট', 'হুডি', 'স্কার্ফ', 'স্ট্রাইপ'], eyeN: ['খোলা চোখ', 'হাসি চোখ']
+};
+// key = "c" + 8 digits: skin, hair style, hair colour, glasses, headphones, cloth type, cloth colour, eyes
+const CT_MAX = [5, 8, 5, 3, 4, 4, 6, 2];
+const isCartoon = k => /^c\d{8}$/.test(k || '') && String(k).slice(1).split('').every((d, i) => +d < CT_MAX[i]);
+function cartoonSvg(key) {
+const d = String(key).slice(1).split('').map(Number), [s, h, hc, g, p, o, oc, e] = d;
+const S = CT.skin[s], H = h === 7 ? CT.cloth[(oc + 2) % 6] : CT.hairC[hc], O = CT.cloth[oc], L = 'stroke="#1f2937" stroke-width="2" stroke-linejoin="round"';
+let back = '', front = '';
+if (h === 3) back = '<path d="M24 68C20 40 30 17 50 17C70 17 80 40 76 68L66 68C68 50 66 40 62 36L38 36C34 40 32 50 34 68Z" fill="' + H + '" ' + L + '/>';
+if (h === 4) back = '<path d="M22 94C17 52 25 18 50 18C75 18 83 52 78 94Z" fill="' + H + '" ' + L + '/>';
+if (h === 5) back = '<path d="M22 92C14 82 24 74 18 63C12 44 27 17 50 18C73 17 88 44 82 63C76 74 86 82 78 92Z" fill="' + H + '" ' + L + '/>';
+if (h === 6) back = '<circle cx="50" cy="16" r="9" fill="' + H + '" ' + L + '/>';
+if (h === 7) back = '<path d="M18 100C14 68 22 20 50 18C78 20 86 68 82 100Z" fill="' + H + '" ' + L + '/>';
+const fr = ['M28 46C26 26 40 18 52 19C66 20 75 30 72 46C66 36 56 30 44 32C38 33 32 38 28 46Z',
+'M27 46C25 30 33 21 42 20L45 13L50 20L56 12L59 21C70 22 76 32 73 46C68 34 60 29 50 31C40 30 32 36 27 46Z',
+'M28 48C25 28 38 18 54 19C68 20 76 32 72 48C70 38 64 30 52 29C46 34 36 36 28 48Z',
+'M28 45C28 28 38 22 50 22C62 22 72 28 72 45C64 34 58 32 50 33C42 32 34 36 28 45Z',
+'M28 45C28 28 38 22 50 22C62 22 72 28 72 45C64 34 58 32 50 33C42 32 34 36 28 45Z',
+'M28 46C26 28 40 20 54 21C68 22 74 32 72 44C64 32 50 30 40 34C34 38 30 42 28 46Z',
+'M28 44C28 28 38 23 50 23C62 23 72 28 72 44C66 35 58 32 50 32C42 32 34 35 28 44Z',
+'M27 46C29 28 39 22 50 22C61 22 71 28 73 46C66 35 58 32 50 32C42 32 34 35 27 46Z'][h];
+front = '<path d="' + fr + '" fill="' + H + '" ' + L + '/>';
+let body = '<path d="M12 101C14 82 30 75 50 75C70 75 86 82 88 101Z" fill="' + O + '" ' + L + '/>';
+if (o === 0) body += '<path d="M41 76Q50 84 59 76" fill="none" ' + L + '/>';
+if (o === 1) body += '<path d="M32 77C36 88 64 88 68 77" fill="' + O + '" ' + L + '/><path d="M45 85V94M55 85V94" ' + L + '/>';
+if (o === 2) body += '<path d="M33 74C40 84 60 84 67 74L68 81C59 91 41 91 32 81Z" fill="' + CT.cloth[(oc + 3) % 6] + '" ' + L + '/>';
+if (o === 3) body += '<path d="M18 88H82M15 95H85" stroke="#fff" stroke-width="3.5" opacity=".85"/><path d="M41 76Q50 84 59 76" fill="none" ' + L + '/>';
+const ear = h === 7 ? '' : '<circle cx="28" cy="51" r="4.5" fill="' + S + '" ' + L + '/><circle cx="72" cy="51" r="4.5" fill="' + S + '" ' + L + '/>';
+const face = '<rect x="44" y="66" width="12" height="11" fill="' + S + '"/>' + ear + '<ellipse cx="50" cy="49" rx="22" ry="24" fill="' + S + '" ' + L + '/>';
+const eyes = e ? '<path d="M38 51Q41 47 44 51M56 51Q59 47 62 51" fill="none" ' + L + ' stroke-linecap="round"/>' : '<circle cx="41" cy="50" r="2.6" fill="#1f2937"/><circle cx="59" cy="50" r="2.6" fill="#1f2937"/>';
+const glass = g === 1 ? '<circle cx="41" cy="50" r="7" fill="rgba(255,255,255,.25)" ' + L + '/><circle cx="59" cy="50" r="7" fill="rgba(255,255,255,.25)" ' + L + '/><path d="M48 50H52" ' + L + '/>' : g === 2 ? '<rect x="33" y="44" width="15" height="12" rx="3" fill="rgba(255,255,255,.25)" ' + L + '/><rect x="52" y="44" width="15" height="12" rx="3" fill="rgba(255,255,255,.25)" ' + L + '/><path d="M48 49H52" ' + L + '/>' : '';
+const mouth = '<path d="M44 60Q50 66 56 60" fill="none" ' + L + ' stroke-linecap="round"/><circle cx="35" cy="58" r="3.2" fill="#f9a8b8" opacity=".55"/><circle cx="65" cy="58" r="3.2" fill="#f9a8b8" opacity=".55"/>';
+const ph = CT.phone[p] ? '<path d="M25 50C23 26 36 15 50 15C64 15 77 26 75 50" fill="none" stroke="#1f2937" stroke-width="5.5" stroke-linecap="round"/><path d="M25 50C23 26 36 15 50 15C64 15 77 26 75 50" fill="none" stroke="' + CT.phone[p] + '" stroke-width="3" stroke-linecap="round"/><rect x="19" y="43" width="10" height="16" rx="4" fill="' + CT.phone[p] + '" ' + L + '/><rect x="71" y="43" width="10" height="16" rx="4" fill="' + CT.phone[p] + '" ' + L + '/>' : '';
+return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + back + body + face + front + eyes + glass + mouth + ph + '</svg>';
+}
+const ctRand = () => 'c' + CT_MAX.map(m => Math.floor(Math.random() * m)).join('');
 function avPick(key) { const m = /^a(\d{1,2})$/.exec(key || ''); return m && AVATARS[+m[1]] ? AVATARS[+m[1]] : null; }
-function avAuto(name) { let h = 0; String(name || '?').split('').forEach(c => { h = (h * 31 + c.charCodeAt(0)) >>> 0; }); return 'a' + (h % AVATARS.length); }
-function lbAv(x, cls) { return avHtml({ name: x.name, avatar: avPick(x.av) ? x.av : avAuto(x.name) }, cls); }
-function avHtml(m, cls) { const a = avPick(m && m.avatar); return a ? '<div class="av avp' + (cls ? ' ' + cls : '') + '" style="background:' + a[1] + '">' + a[0] + '</div>' : '<div class="av' + (cls ? ' ' + cls : '') + '">' + esc(initials((m && m.name) || '?')) + '</div>'; }
+function avAuto(name) { let h = 7; String(name || '?').split('').forEach(c => { h = (h * 31 + c.charCodeAt(0)) >>> 0; }); return 'c' + CT_MAX.map(m => { const v = h % m; h = Math.floor(h / m) + 13 * (v + 1); return v; }).join(''); }
+function lbAv(x, cls) { return avHtml({ name: x.name, avatar: avPick(x.av) || isCartoon(x.av) ? x.av : avAuto(x.name) }, cls); }
+function avHtml(m, cls) { if (m && m.name && !isCartoon(m.avatar) && !avPick(m.avatar)) m = Object.assign({}, m, { avatar: avAuto(m.name) }); if (m && isCartoon(m.avatar)) return '<div class="av avc' + (cls ? ' ' + cls : '') + '">' + cartoonSvg(m.avatar) + '</div>'; const a = avPick(m && m.avatar); return a ? '<div class="av avp' + (cls ? ' ' + cls : '') + '" style="background:' + a[1] + '">' + a[0] + '</div>' : '<div class="av' + (cls ? ' ' + cls : '') + '">' + esc(initials((m && m.name) || '?')) + '</div>'; }
 function avatarModal(onDone) {
 const me = getMe();
-const md = modal('<h2>🎭 তোমার অ্যাভাটার বেছে নাও</h2><p class="mute small" style="margin:4px 0 12px">যেটা ভালো লাগে চাপো। লিডারবোর্ডেও এটাই দেখাবে।</p><div class="avgrid">' + AVATARS.map(([e, bg], i) => '<button type="button" class="avb' + (me.avatar === 'a' + i ? ' on' : '') + '" data-av="a' + i + '" style="background:' + bg + '">' + e + '</button>').join('') + '</div><div id="avErr" class="notice err hide" style="margin-top:10px"></div><div class="row" style="margin-top:12px"><button class="btn ghost sm" id="avX">বাতিল</button></div>');
-md.querySelector('#avX').onclick = closeModal;
-md.onclick = async e => {
-const b = e.target.closest('[data-av]'); if (!b) return;
-md.querySelectorAll('[data-av]').forEach(x => x.disabled = true);
-try { await api('setAvatar', me.roll, myTok(me.roll), b.dataset.av); setMe(Object.assign({}, getMe(), { avatar: b.dataset.av })); closeModal(); toast('অ্যাভাটার সেভ হয়েছে ✓'); if (onDone) onDone(); }
-catch (er) { const x = md.querySelector('#avErr'); x.textContent = er.message; x.classList.remove('hide'); md.querySelectorAll('[data-av]').forEach(y => y.disabled = false); }
+let cur = isCartoon(me.avatar) ? me.avatar : (me.avatar && avPick(me.avatar) ? avAuto(me.name) : avAuto(me.name)), tab = avPick(me.avatar) ? 'emoji' : 'ct';
+const setD = (i, v) => { const a = cur.slice(1).split(''); a[i] = String(v); cur = 'c' + a.join(''); };
+const withD = (i, v) => { const a = cur.slice(1).split(''); a[i] = String(v); return 'c' + a.join(''); };
+const dots = (i, cols) => cols.map((c, v) => '<button type="button" class="ctdot' + (+cur[i + 1] === v ? ' on' : '') + '" data-ct="' + i + ':' + v + '" style="background:' + c + '" aria-label="রং ' + (v + 1) + '"></button>').join('');
+const pics = (i, names) => names.map((n, v) => '<button type="button" class="ctpic' + (+cur[i + 1] === v ? ' on' : '') + '" data-ct="' + i + ':' + v + '"><span class="ctmini">' + cartoonSvg(withD(i, v)) + '</span><small>' + n + '</small></button>').join('');
+const row = (t, inner) => '<div class="ctrow"><b>' + t + '</b><div class="ctopts">' + inner + '</div></div>';
+const md = modal('<div id="avIn"></div>', true);
+const draw = () => {
+const box = md.querySelector('#avIn');
+box.innerHTML = '<h2>🎭 তোমার অ্যাভাটার</h2><div class="ptabs avtabs"><button type="button" class="ptab' + (tab === 'ct' ? ' on' : '') + '" data-avt="ct"><i>🧑</i><span>কার্টুন বানাও</span></button><button type="button" class="ptab' + (tab === 'emoji' ? ' on' : '') + '" data-avt="emoji"><i>😀</i><span>ইমোজি</span></button></div>' +
+(tab === 'ct' ? '<div class="ctwrap"><div class="ctprev">' + cartoonSvg(cur) + '</div><div class="ctside"><button type="button" class="btn ghost sm" id="ctRnd">🎲 এলোমেলো</button><button type="button" class="btn sm" id="ctSave">✓ এটাই রাখো</button></div></div>' +
+row('চেহারার রং', dots(0, CT.skin)) + row('চুল', pics(1, CT.hairN)) + (cur[2] === '7' ? '' : row('চুলের রং', dots(2, CT.hairC))) + row('চশমা', pics(3, CT.glassN)) + row('হেডফোন', pics(4, CT.phoneN)) + row('জামা', pics(5, CT.clothN)) + row('জামার রং', dots(6, CT.cloth)) + row('চোখ', pics(7, CT.eyeN))
+: '<p class="mute small" style="margin:4px 0 12px">যেটা ভালো লাগে চাপো।</p><div class="avgrid">' + AVATARS.map(([e, bg], i) => '<button type="button" class="avb' + (me.avatar === 'a' + i ? ' on' : '') + '" data-av="a' + i + '" style="background:' + bg + '">' + e + '</button>').join('') + '</div>') +
+'<p class="small mute" style="margin:10px 0 0">নিজের ছবি দেওয়া যায় না, শুধু এই আঁকা ছবি। লিডারবোর্ডেও এটাই দেখাবে।</p><div id="avErr" class="notice err hide" style="margin-top:10px"></div><div class="row" style="margin-top:12px"><button type="button" class="btn ghost sm" id="avX">বাতিল</button></div>';
 };
+const save = async (key, btns) => {
+btns.forEach(x => x.disabled = true);
+try { await api('setAvatar', me.roll, myTok(me.roll), key); setMe(Object.assign({}, getMe(), { avatar: key })); closeModal(); toast('অ্যাভাটার সেভ হয়েছে ✓'); if (onDone) onDone(); }
+catch (er) { const x = md.querySelector('#avErr'); if (x) { x.textContent = er.message; x.classList.remove('hide'); } btns.forEach(y => y.disabled = false); }
+};
+md.onclick = e => {
+const t = e.target.closest('button'); if (!t) return;
+if (t.id === 'avX') return closeModal();
+if (t.dataset.avt) { tab = t.dataset.avt; return draw(); }
+if (t.dataset.ct) { const [i, v] = t.dataset.ct.split(':').map(Number); setD(i, v); return draw(); }
+if (t.id === 'ctRnd') { cur = ctRand(); return draw(); }
+if (t.id === 'ctSave') return save(cur, [...md.querySelectorAll('button')]);
+if (t.dataset.av) return save(t.dataset.av, [...md.querySelectorAll('[data-av]')]);
+};
+draw();
 }
 const PTABS = [['home', '🏠', 'আমার পাতা'], ['friend', '🤝', 'AI বন্ধু'], ['lb', '🏆', 'লিডারবোর্ড'], ['ai', '🤖', 'পড়ার প্রশ্ন'], ['res', '📊', 'রেজাল্ট']];
 function ptabsHtml(cur) { return '<div class="ptabs" role="tablist">' + PTABS.filter(([k]) => k !== 'lb' || F().lbOn).map(([k, ic, l]) => '<button type="button" role="tab" class="ptab' + (k === cur ? ' on' : '') + '" data-ptab="' + k + '"><i>' + ic + '</i><span>' + l + '</span></button>').join('') + '</div>'; }
@@ -1158,6 +1250,61 @@ store.set('fr_seen_' + (me.roll || ''), Date.now());
 draw(false);
 }
 /* 🏆 leaderboard inside the profile: top 10 (first names + avatar) and the student's own place */
+/* ---------- 📖 active study profile ---------- */
+const ST_CAP = 4 * 3600000;
+function stState() {
+const t = todayKey(); let day = store.get('stDay', { d: t, m: 0 }); let ss = store.get('stSess', null);
+if (day.d !== t) { day = { d: t, m: 0 }; store.set('stDay', day); if (ss) { ss = { at: Date.now() }; store.set('stSess', ss); } }
+if (ss && Date.now() - ss.at > ST_CAP) { day.m += ST_CAP / 60000; store.set('stDay', day); ss = null; store.set('stSess', null); }
+return { on: !!ss, mins: day.m + (ss ? (Date.now() - ss.at) / 60000 : 0) };
+}
+const stTxt = m => { m = Math.floor(m); const h = Math.floor(m / 60); return (h ? h + 'h ' : '') + (m % 60) + 'min'; };
+const stCan = () => { const me = getMe(); return !!(me.profile && me.roll && myTok(me.roll) && F().lbOn); };
+let ST_LAST = 0;
+async function stPing(force) {
+if (!stCan()) return;
+if (!force && Date.now() - ST_LAST < 150000) return; ST_LAST = Date.now();
+const me = getMe(), s = stState();
+try { const r = await api('studyPing', me.roll, myTok(me.roll), { s: s.on ? 'study' : 'idle', m: Math.floor(s.mins) }); (r && r.pings || []).forEach((n, i) => setTimeout(() => toast('👋 ' + n + ' তোমাকে Ping দিয়েছে! চলো একসাথে পড়ি 📖'), i * 2500)); } catch (e) {}
+}
+function stToggle() {
+const t = todayKey(), day = store.get('stDay', { d: t, m: 0 }), ss = store.get('stSess', null);
+if (ss) { day.m = (day.d === t ? day.m : 0) + Math.min(ST_CAP, Date.now() - ss.at) / 60000; day.d = t; store.set('stDay', day); store.set('stSess', null); toast('⏸ বিরতি। আজ মোট ' + stTxt(day.m) + ' পড়েছো 👏'); }
+else { store.set('stSess', { at: Date.now() }); toast('📖 পড়া শুরু! সবাই দেখবে তুমি পড়ছো 💪'); }
+stPaint(); stPing(true);
+}
+function studyBarHtml(me) {
+if (!stCan()) return '';
+const s = stState(), sk = streakInfo();
+return '<div class="card stbar' + (s.on ? ' on' : '') + '"><div class="stl"><span class="stdot"></span><div><b class="stst">' + (s.on ? 'এখন পড়ছি 📖' : 'বিরতিতে আছি') + '</b><div class="small mute">আজ <b data-sttime>' + stTxt(s.mins) + '</b> · 🔥 ' + (sk.n || 0) + ' দিন টানা</div></div></div><button type="button" class="btn sm stgo">' + (s.on ? '⏸ থামাও' : '▶ পড়া শুরু') + '</button></div>';
+}
+function stPaint() {
+const s = stState();
+document.querySelectorAll('.stbar').forEach(b => { b.classList.toggle('on', s.on); const t = b.querySelector('[data-sttime]'); if (t) t.textContent = stTxt(s.mins); const st = b.querySelector('.stst'); if (st) st.textContent = s.on ? 'এখন পড়ছি 📖' : 'বিরতিতে আছি'; const g = b.querySelector('.stgo'); if (g) g.textContent = s.on ? '⏸ থামাও' : '▶ পড়া শুরু'; });
+const me = document.querySelector('.room .rme [data-rm]'); if (me) me.textContent = stTxt(s.mins) + ' আজ';
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.stgo')) stToggle(); });
+setInterval(() => { if (document.hidden) return; stPaint(); if (stState().on) stPing(); }, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { stPaint(); stPing(); } });
+setTimeout(() => stPing(true), 4000);
+async function mountRoom(box, me) {
+if (!stCan()) { box.innerHTML = ''; return; }
+const draw = async () => {
+let r; try { r = await api('studyRoom', me.roll, myTok(me.roll)); } catch (e) { box.innerHTML = '<div class="card notice err">' + esc(e.message) + '</div>'; return; }
+if (!r || r.off) { box.innerHTML = ''; return; }
+const s = stState(), list = (r.list || []).map(x => x.k === r.me ? Object.assign({}, x, { m: Math.max(x.m, Math.floor(s.mins)), on: s.on, me: 1 }) : x);
+if (!list.some(x => x.me)) list.unshift({ k: r.me, name: lbName(me.name), av: me.avatar, m: Math.floor(s.mins), on: s.on, me: 1 });
+list.sort((a, b) => (b.on - a.on) || (b.m - a.m));
+const live = list.filter(x => x.on).length;
+box.innerHTML = '<div class="card room"><div class="rmh"><h3>📖 আজ কে কতক্ষণ পড়েছে</h3><span class="rlive"><i></i>এখন ' + live + ' জন পড়ছে</span></div>' +
+list.map(x => '<div class="rrow' + (x.me ? ' rme' : '') + '">' + lbAv(x) + '<div class="rmid"><b>' + esc(x.name) + (x.me ? ' <small class="mute">(তুমি)</small>' : '') + '</b><span data-rm>' + stTxt(x.m) + ' আজ</span></div>' + (x.on ? '<span class="rbad stud">📖 পড়ছে</span>' : x.me ? '' : '<button type="button" class="rbad ping" data-pk="' + esc(x.k) + '">👋 Ping!</button>') + '</div>').join('') +
+'<p class="small mute" style="margin:10px 0 0">"▶ পড়া শুরু" চাপলে তোমার নামের পাশে "📖 পড়ছে" দেখাবে। যে পড়ছে না, তাকে Ping দিয়ে মনে করিয়ে দাও!</p></div>';
+};
+await draw();
+box.onclick = async e => { const p = e.target.closest('[data-pk]'); if (!p) return; p.disabled = true; try { await api('studyNudge', me.roll, myTok(me.roll), p.dataset.pk); p.textContent = '✓ পাঠানো হয়েছে'; toast('👋 Ping পাঠানো হয়েছে!'); } catch (er) { toast(er.message); p.disabled = false; } };
+clearInterval(window.__roomT); window.__roomT = setInterval(() => { if (!document.hidden && document.body.contains(box)) draw(); else if (!document.body.contains(box)) clearInterval(window.__roomT); }, 60000);
+}
+const lbName = n => { const w = String(n || '').trim().split(/\s+/); let o = w[0] || ''; for (let i = 1, x = 0; i < w.length && x < 3; i++) { if (!/[\p{L}\p{N}]/u.test(w[i])) { o += ' ' + w[i]; x++; } } return o.slice(0, 24); };
 async function mountLB(root, me) {
 root.innerHTML = '<div class="card"><p class="mute">লোড হচ্ছে…</p></div>';
 let list = [], mine = null;
@@ -1177,7 +1324,7 @@ document.querySelectorAll('.ptab').forEach(b => b.classList.toggle('on', b.datas
 document.querySelectorAll('.ppane').forEach(p => p.classList.toggle('hide', p.dataset.pp !== k));
 store.set('ptab', k);
 const fr = document.getElementById('friendBox'); if (k === 'friend' && fr && !fr.dataset.on) { fr.dataset.on = 1; mountFriend(fr, me); }
-const lb = document.getElementById('lbMine'); if (k === 'lb' && lb && !lb.dataset.on) { lb.dataset.on = 1; mountLB(lb, me); }
+const lb = document.getElementById('lbMine'); if (k === 'lb' && lb && !lb.dataset.on) { lb.dataset.on = 1; mountLB(lb, me); const rb = document.getElementById('roomBox'); if (rb) mountRoom(rb, me); }
 };
 document.querySelectorAll('.ptab').forEach(b => b.onclick = () => show(b.dataset.ptab));
 const cur = document.querySelector('.ptab.on'); if (cur) show(cur.dataset.ptab);
@@ -2388,6 +2535,8 @@ return { ids, skipped, N };
 
 /* ---------- 🗂 teacher: question bank upload → split by chapter → check → publish ---------- */
 let XLSX_P = null;
+let MAMMOTH_P = null;
+function loadMammoth() { return MAMMOTH_P || (MAMMOTH_P = new Promise((res, rej) => { if (window.mammoth) return res(window.mammoth); const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js'; s.onload = () => window.mammoth ? res(window.mammoth) : rej(new Error('Word রিডার লোড হয়নি')); s.onerror = () => { MAMMOTH_P = null; rej(new Error('Word রিডার লোড হয়নি। নেট দেখে আবার চেষ্টা করুন।')); }; document.head.appendChild(s); })); }
 function loadXlsx() { return XLSX_P || (XLSX_P = new Promise((res, rej) => { if (window.XLSX) return res(window.XLSX); const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; s.onload = () => window.XLSX ? res(window.XLSX) : rej(new Error('Excel পড়ার টুল লোড হয়নি।')); s.onerror = () => { XLSX_P = null; rej(new Error('Excel পড়ার টুল লোড হয়নি। নেট চেক করুন, বা CSV হিসেবে সেভ করে দিন।')); }; document.head.appendChild(s); })); }
 const BN_DIG = s => String(s || '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
 // "খ", "B", "b", "2", "(খ)" or the option text itself → 0-based index
@@ -2444,7 +2593,7 @@ const sec0 = T.qSec || 'ssc';
 pane.innerHTML = '<div class="card" style="margin-bottom:18px"><h2>🗂 প্রশ্নব্যাংক আপলোড</h2><p class="mute small" style="margin:6px 0 10px">পুরো প্রশ্নব্যাংক একবারে দিন (PDF ২০০ MB পর্যন্ত, বা Excel / CSV / টেক্সট)। সাইট প্রশ্নগুলো হুবহু তুলে অধ্যায় ধরে ভাগ করবে। আপনি দেখে, দরকার হলে ঠিক করে "প্রকাশ" করলে তবেই student রা Practice সেকশনে ঐ অধ্যায়ের পরীক্ষা দিতে পারবে।</p>' +
 '<p class="notice small" style="margin:0 0 12px">⚖️ শুধু নিজের লেখা প্রশ্ন, বা যেটা ব্যবহারের অনুমতি আপনার আছে সেটাই দিন। প্রকাশনীর বই থেকে অনুমতি ছাড়া হুবহু তুলে দেওয়া কপিরাইট আইনে নিষেধ।</p>' +
 '<div class="f2"><div><label for="qBk">প্রশ্নব্যাংকের নাম</label><input type="text" id="qBk" placeholder="e.g. SSC পদার্থবিজ্ঞান প্রশ্নব্যাংক" value="' + esc(T.qBk || '') + '"></div><div><label for="qSec">Section</label><select id="qSec">' + secOpts(sec0) + '</select></div><div><label for="qSub">বিষয় · Subject</label><select id="qSub">' + subOptions(sec0, T.qSub || secSubs(sec0)[0]) + '</select></div></div>' +
-'<div class="row" style="margin-top:14px"><label class="btn" style="margin:0">⬆ ফাইল দিন (PDF / Excel / CSV / TXT)<input type="file" id="qFile" accept=".pdf,.csv,.xlsx,.xls,.txt,application/pdf,text/csv,text/plain" hidden></label><a class="btn ghost sm" id="qTpl" download="question-bank-template.csv" href="data:text/csv;charset=utf-8,' + encodeURIComponent('﻿' + QB_TPL) + '">⬇ নমুনা Excel/CSV</a></div>' +
+'<div class="row" style="margin-top:14px"><label class="btn" style="margin:0">⬆ ফাইল দিন (PDF / Word / Excel / CSV / TXT)<input type="file" id="qFile" accept=".pdf,.docx,.doc,.csv,.xlsx,.xls,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,text/plain" hidden></label><a class="btn ghost sm" id="qTpl" download="question-bank-template.csv" href="data:text/csv;charset=utf-8,' + encodeURIComponent('﻿' + QB_TPL) + '">⬇ নমুনা Excel/CSV</a></div>' +
 '<details class="bigch" id="qChBox"' + (T.qBk2 ? ' open' : '') + '><summary><b>📑 অধ্যায় ভাগ (PDF এর জন্য)</b> <span class="small mute">AI সূচিপত্র পড়ে লিখে দেবে, আপনি দেখে ঠিক করবেন</span></summary><p class="small mute" style="margin:8px 0">প্রতি লাইনে একটা অধ্যায়: <code>অধ্যায় ১: ভৌত রাশি | 5-30</code> (PDF এর পৃষ্ঠা নম্বর)।</p><textarea id="qCh" rows="7">' + esc(T.qChT || '') + '</textarea><div class="row" style="margin-top:8px"><button class="btn' + (T.qBk2 ? '' : ' hide') + '" id="qGo">✅ এই অধ্যায়গুলো থেকে প্রশ্ন তোলো</button></div></details><div id="qMsg"></div></div>' +
 '<div class="card"><div class="row" style="justify-content:space-between"><h2>আমার প্রশ্নব্যাংক</h2><button class="btn sm ghost" id="qRef">↻</button></div><div id="qList"><p class="mute">লোড হচ্ছে…</p></div></div>';
 const say = (t, bad, pct) => { const el = document.getElementById('qMsg'); if (el) el.innerHTML = '<div class="notice' + (bad ? ' err' : '') + '" style="margin-top:12px;white-space:pre-wrap">' + esc(t) + (pct != null ? '<div class="prog" style="margin-top:8px"><i style="width:' + pct + '%"></i></div>' : '') + '</div>'; };
@@ -2480,6 +2629,35 @@ box.scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
 let qs;
 if (ext === 'csv') qs = rowsToQs(parseCSV(await f.text()));
 else if (ext === 'xlsx' || ext === 'xls') { const X = await loadXlsx(); const wb = X.read(await f.arrayBuffer(), { type: 'array' }); qs = []; wb.SheetNames.forEach(n => { const rows = X.utils.sheet_to_json(wb.Sheets[n], { header: 1, defval: '' }); try { qs = qs.concat(rowsToQs(rows).map(q => Object.assign(q, { ch: q.ch || (wb.SheetNames.length > 1 ? n : '') }))); } catch (er) { if (wb.SheetNames.length === 1) throw er; } }); }
+else if (ext === 'doc') throw new Error('পুরোনো .doc ফাইল খোলা যায় না। Word এ খুলে "Save As" → .docx করে আবার দিন।');
+else if (ext === 'docx') {
+say('⏳ Word ফাইল পড়া হচ্ছে… (' + fmtSize(f.size) + ')');
+const M = await loadMammoth(); const txt = (await M.extractRawText({ arrayBuffer: await f.arrayBuffer() })).value || '';
+if (!txt.trim()) throw new Error('Word ফাইলে কোনো লেখা পাওয়া যায়নি (হয়তো শুধু ছবি)। ছবির বদলে লেখা দিন, অথবা PDF করে দিন।');
+qs = textToQs(txt);
+if (qs.length < 3) {
+if (!d.aiKey) throw new Error('এই Word ফাইলের প্রশ্নগুলো নিজে থেকে আলাদা করা গেল না। নমুনা ফাইলের মতো সাজান (১. প্রশ্ন, ক) খ) গ) ঘ), উত্তর: খ), অথবা Teacher panel > AI তে Gemini key দিন, তাহলে AI আলাদা করবে।');
+const secs = []; let cur = { ch: '', t: '' };
+txt.split(/\r?\n/).forEach(l => { const s = l.trim(); if (/^(অধ্যায়|chapter|unit|lesson)\s*[-:]?\s*[\d০-৯]+/i.test(s) && !/^[\d০-৯]+[.)।]/.test(s)) { if (cur.t.trim()) secs.push(cur); cur = { ch: s, t: '' }; } else cur.t += l + '\n'; });
+if (cur.t.trim()) secs.push(cur);
+qs = []; let done1 = 0; const all = secs.reduce((a, s) => a + s.t.length, 0) || 1;
+for (const sc of secs) {
+const keys = {}, part = [];
+for (let i = 0; i < sc.t.length;) {
+let j = Math.min(sc.t.length, i + 25000); if (j < sc.t.length) { const nl = sc.t.lastIndexOf('\n', j); if (nl > i + 5000) j = nl; }
+say('🤖 AI প্রশ্ন আলাদা করছে… ' + Math.round((done1 + i) * 100 / all) + '% (' + (qs.length + part.length) + 'টা পাওয়া গেছে)। পেজ বন্ধ করবেন না।');
+let r = null, err = null;
+for (let t = 0; t < 3 && !r; t++) { try { r = await api('qbParse', PW, { text: sc.t.slice(i, j) }); } catch (x) { err = x; await new Promise(z => setTimeout(z, 3000)); } }
+if (!r) throw new Error('Word ফাইলের একটা অংশ পড়া যায়নি (' + (err && err.message) + ')। আবার চেষ্টা করুন।');
+(r.keys || []).forEach(k => { keys[BN_DIG(k.n)] = k.a; });
+(r.qs || []).forEach(q => part.push({ n: BN_DIG(q.n), ch: sc.ch, q: q.q, opts: q.o || [], correct: q.a, exp: q.e || '' }));
+i = j;
+}
+part.forEach(q => { if (!(q.correct >= 0) && keys[q.n] != null) q.correct = keys[q.n]; delete q.n; });
+qs = qs.concat(part); done1 += sc.t.length;
+}
+}
+}
 else qs = textToQs(await f.text());
 if (!qs.length) throw new Error('ফাইলে কোনো MCQ পাওয়া যায়নি। নমুনা ফাইলের মতো করে সাজিয়ে আবার দিন।');
 const chs = groupByChapter(qs, mt.book);
@@ -3196,8 +3374,7 @@ const f = F(), st = streakInfo(), mist = store.get('mistakes', []).length, ai = 
 const groups = [
 ['🎯 প্র্যাকটিস', 'সেকশন বেছে নাও, তারপর বিষয় আর অধ্যায়। যত খুশি পরীক্ষা দাও', Object.keys(SEC_INFO).filter(k => secOn(k)).map(k => ['sp_' + k, SEC_INFO[k][0], SEC_INFO[k][1], (CH_BOOKS[k] || []).map(b => b[2]).join(', ') || 'PDF দিয়ে প্র্যাকটিস'])],
 ['📝 পরীক্ষা ও প্র্যাকটিস', 'শিক্ষকের পরীক্ষা, নিজের মতো পরীক্ষা আর রিভিশন', [['exams', '📝', 'চলমান পরীক্ষা', 'শিক্ষকের পরীক্ষা, লাইভ পরীক্ষা, মেধাতালিকা'], f.pdfOn && ['bank', '🧩', 'প্রশ্নব্যাংক', 'বই ও অধ্যায় বেছে আনলিমিটেড পরীক্ষা'], f.pdfOn && ['pdf', '📚', 'PDF ও নোট', 'শিক্ষকের PDF, নিজের PDF থেকে প্রশ্ন'], f.studyOn && ['mist', '📕', 'ভুলের খাতা', (mist || 'কোনো') + ' টা ভুল, রিভিশন করো']]],
-['📖 শেখা', 'কোর্স, English আর পড়ার রুটিন', [f.courseOn && ['course', '🎓', 'অনলাইন কোর্স', 'ভিডিও ক্লাস, নোট, পরীক্ষা'], f.engOn && ['english', '🇬🇧', 'English শিখি', '৫৯ অধ্যায় Grammar, রোজকার চ্যালেঞ্জ'], f.studyOn && ['study', '📅', 'রুটিন ও গাইড', 'রুটিন, ফোকাস টাইমার, টিপস'], ai && f.memoOn !== false && ['memo', '🧠', 'মনে রাখার ছন্দ', 'কঠিন পড়া সহজ ছন্দে']]],
-['🤖 AI', 'চাপ দিলে AI এর সব সুবিধা খুলবে', [ai && ['ai', '🤖', 'AI সহায়তা', 'AI বন্ধু, AI শিক্ষক, যেকোনো প্রশ্ন']]],
+['📖 শেখা ও AI', 'কোর্স, English, রুটিন আর AI', [ai && ['ai', '🤖', 'AI সহায়তা', 'AI বন্ধু, AI শিক্ষক, যেকোনো প্রশ্ন'], f.courseOn && ['course', '🎓', 'অনলাইন কোর্স', 'ভিডিও ক্লাস, নোট, পরীক্ষা'], f.engOn && ['english', '🇬🇧', 'English শিখি', '৫৯ অধ্যায় Grammar, রোজকার চ্যালেঞ্জ'], f.studyOn && ['study', '📅', 'রুটিন ও গাইড', 'রুটিন, ফোকাস টাইমার, টিপস'], ai && f.memoOn !== false && ['memo', '🧠', 'মনে রাখার ছন্দ', 'কঠিন পড়া সহজ ছন্দে']]],
 ['👥 যোগাযোগ ও প্রোফাইল', 'শিক্ষক, অভিভাবক আর নিজের অগ্রগতি', [f.contactOn && ['contact', '📞', 'শিক্ষকের সাথে যোগাযোগ', 'WhatsApp, কল বা মেসেজ'], ['profile', '👤', 'আমার প্রোফাইল', 'রেজাল্ট, অবস্থান, অগ্রগতি'], f.guardOn && ['guardian', '👪', 'অভিভাবক', 'সন্তানের রেজাল্ট দেখুন']]]];
 return '<div class="quote"><span class="qrot">💡 ' + esc(quoteOfDay()) + '</span>' + (f.studyOn ? '<button class="btn sm ghost" data-tool="study">🔥 ' + st.n + ' দিন</button>' : '') + '</div>' +
 groups.map(([h, d, list]) => { list = list.filter(Boolean); return list.length ? '<div class="tgrp"><div class="tgh"><h3>' + h + '</h3><span class="small mute">' + d + '</span></div><div class="tools">' + list.map(([k, ic, l, sub]) => '<button class="tool tool-' + k + '" data-tool="' + k + '"><i>' + ic + '</i><b>' + l + '</b><small>' + sub + '</small></button>').join('') + '</div></div>' : ''; }).join('');
@@ -4076,9 +4253,8 @@ if (!F().engOn) { slimHero(); app.innerHTML = '<div class="lift card empty">Engl
 hero('🇬🇧 English শিখি', 'শুরু থেকে Advanced পর্যন্ত ধাপে ধাপে Grammar, যেকোনো English লেখা লাইন ধরে বাংলা অর্থ আর উচ্চারণসহ পড়া, লেখার প্র্যাকটিস আর AI এর ফিডব্যাক।', false);
 const passed = GRAM.filter(g => gPassed(g.id)).length, pct = Math.round(passed * 100 / GRAM.length);
 const w = VOCAB[Math.floor(Date.now() / 86400000) % VOCAB.length];
-app.innerHTML = '<div class="lift paper"><div class="eng-top"><div class="card engprog"><div class="ring">' + ringSvg(pct, 'var(--teal2)') + '<b><span>' + pct + '%</span></b></div><div><b>তোমার English যাত্রা</b><div class="small mute">' + BOOK_TOC.filter((c, k) => chPassed(k)).length + ' / ' + BOOK_TOC.length + ' অধ্যায় পাস (' + passed + '/' + GRAM.length + ' টপিক) · লেখা প্র্যাকটিস ' + store.get('wHist', []).length + ' বার</div></div></div>' +
-'<div class="card wotd"><span class="small mute">📌 আজকের শব্দ</span><div class="row" style="gap:6px;align-items:baseline"><h3 style="margin:2px 0">' + esc(w[0]) + '</h3><button class="say" data-say="' + esc(w[0]) + '" aria-label="Listen">🔊</button></div><b>' + esc(w[1]) + '</b><div class="small mute"><i>' + esc(w[2]) + '</i></div></div></div>' +
-'<div class="etabs egrid">' + [['📘 শেখা', 'নিয়ম, শব্দ আর ধাপে ধাপে', [['grammar', '📘 Grammar (৫৯ অধ্যায়)'], ['path', '🗺 শেখার পথ'], ['words', '🔤 শব্দ শিখি'], ['vocab', '⭐ কঠিন শব্দ']]], ['🎯 অনুশীলন', 'রোজ একটু করে', [['daily', '📅 আজকের চ্যালেঞ্জ'], ['listen', '🎧 শুনে লেখো'], ['speak', '🗣 বলা শিখি'], ['write', '✍️ লেখা প্র্যাকটিস']]], ['📖 পড়া ও উচ্চারণ', 'লাইনের নিচে বাংলা অর্থ', [['reader', '📖 পড়ো ও বুঝো'], ['book', '📚 বই পড়ি'], ['pron', '🔊 উচ্চারণ']]]].map(([h, d, items]) => '<div class="eg"><div class="egh"><b>' + h + '</b><span class="small mute">' + d + '</span></div><div class="egb">' + items.map(([k, l]) => '<button class="tab' + (engTab === k ? ' on' : '') + '" data-et="' + k + '">' + l + '</button>').join('') + '</div></div>').join('') + '</div><div id="ePane"></div></div>';
+app.innerHTML = '<div class="lift paper"><div class="eng-top"><div class="card engprog"><div class="ring">' + ringSvg(pct, 'var(--teal2)') + '<b><span>' + pct + '%</span></b></div><div><b>তোমার English যাত্রা</b><div class="small mute">' + BOOK_TOC.filter((c, k) => chPassed(k)).length + ' / ' + BOOK_TOC.length + ' অধ্যায় পাস (' + passed + '/' + GRAM.length + ' টপিক) · লেখা প্র্যাকটিস ' + store.get('wHist', []).length + ' বার</div><div class="ewotd">📌 আজকের শব্দ: <b>' + esc(w[0]) + '</b> <button class="say" data-say="' + esc(w[0]) + '" aria-label="Listen">🔊</button> ' + esc(w[1]) + '</div></div></div></div>' +
+(() => { const tb = ([k, l]) => '<button class="tab' + (engTab === k ? ' on' : '') + '" data-et="' + k + '">' + l + '</button>'; const more = [['path', '🗺 শেখার পথ'], ['vocab', '⭐ কঠিন শব্দ'], ['listen', '🎧 শুনে লেখো'], ['speak', '🗣 বলা শিখি'], ['write', '✍️ লেখা প্র্যাকটিস'], ['reader', '📖 যেকোনো লেখা পড়ো'], ['pron', '🔊 উচ্চারণ']]; return '<div class="etabs emain">' + [['book', '📚 বই পড়ি'], ['grammar', '📘 Grammar'], ['daily', '📅 আজকের অনুশীলন'], ['words', '🔤 শব্দ শিখি']].map(tb).join('') + '</div><details class="emore"' + (more.some(m => m[0] === engTab) ? ' open' : '') + '><summary>➕ আরো টুল (' + more.length + 'টা)</summary><div class="egb">' + more.map(tb).join('') + '</div></details>'; })() + '</div><div id="ePane"></div></div>';
 const PANES = { book: bookPane, daily: dailyPane, path: pathPane, words: wordsPane, listen: listenPane, speak: speakPane, grammar: grammarPane, reader: readerPane, write: writePane, pron: pronPane, vocab: vocabPane };
 app.querySelectorAll('[data-et]').forEach(b => b.onclick = () => {
 engTab = b.dataset.et; try { speechSynthesis.cancel(); } catch (e) {}
