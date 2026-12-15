@@ -344,6 +344,11 @@ body.has-bot .fab{bottom:calc(84px + env(safe-area-inset-bottom))}
 .routine td span{display:inline-block;padding:4px 8px;border-radius:8px;background:var(--tint);font-weight:600;font-size:13px}
 .routine td.rest{color:var(--ok);font-weight:600}.routine th.today{background:var(--sun);color:#fff;border-radius:8px}
 .pomo{text-align:center}.pomo .clock{font-family:Fraunces,serif;font-size:clamp(56px,14vw,96px);font-weight:700;color:var(--teal2);line-height:1.1;margin:14px 0 4px}
+.sw-card{border:2px solid #cdeccb;background:linear-gradient(180deg,#f3fbf2,#ffffff)}
+.btn.big{font-size:17px;padding:13px 26px;border-radius:12px}
+.sw-float{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:60;background:#17633a;color:#fff;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;display:flex;align-items:center;gap:6px}
+.sw-dot{width:9px;height:9px;border-radius:50%;background:#7ff0a6;box-shadow:0 0 0 0 rgba(127,240,166,.7);animation:swpulse 1.3s infinite}
+@keyframes swpulse{0%{box-shadow:0 0 0 0 rgba(127,240,166,.6)}70%{box-shadow:0 0 0 7px rgba(127,240,166,0)}100%{box-shadow:0 0 0 0 rgba(127,240,166,0)}}
 .wotd h2{font-size:30px}
 .gram summary{cursor:pointer;font-size:18px}.gbody{margin-top:10px;line-height:1.9}
 .gram{margin-bottom:12px}
@@ -487,8 +492,8 @@ td.rnow-cell .rcell{outline:3px solid var(--ok)}
 @media(max-width:600px){.gb-list{grid-template-columns:1fr;gap:8px}.gb-group>summary{padding:12px 14px;font-size:15px}.gb-group .gb-list{padding:10px 10px}.gcard{padding:12px 12px}.gb-book>summary{padding:12px 14px;font-size:15px;flex-wrap:wrap}.gb-book>summary .gb-gc{flex-basis:100%;text-align:left;margin-top:2px}.gb-book-in{padding:10px 8px 2px}}
 .gb-t{flex-direction:row!important;gap:10px;align-items:flex-start}.gb-n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--tint);color:var(--teal2);display:flex;align-items:center;justify-content:center;font-weight:700}
 .gb-nav{justify-content:space-between;gap:8px;flex-wrap:wrap}.gb-nav select{width:auto;min-width:130px;flex:1;max-width:220px}
-.gb-body{font-size:var(--gbfs,17px);line-height:1.85;overflow-wrap:anywhere;padding:20px 20px;max-width:680px;margin:12px auto 0}
-.gb-body .gb-x,.gb-body .gb-qt,.gb-body .gb-opt,.gb-body .gb-line{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.1px}
+.gb-body{font-size:var(--gbfs,18px);line-height:1.95;overflow-wrap:anywhere;padding:20px 18px;max-width:680px;margin:12px auto 0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.gb-body .gb-x,.gb-body .gb-qt,.gb-body .gb-opt,.gb-body .gb-line,.gb-body .gb-bn,.gb-body .gb-wl{font-family:"Hind Siliguri","Noto Sans Bengali","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;letter-spacing:.15px;word-spacing:.5px}
 .gb-fs{display:inline-flex;align-items:center;gap:4px}
 .gb-fs button{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;cursor:pointer;font-size:15px}
 .gb-opts{margin:8px 0 2px}
@@ -500,28 +505,33 @@ td.rnow-cell .rcell{outline:3px solid var(--ok)}
 .gb-opt.right .gb-ol{color:var(--ok)}
 .gb-line{margin:3px 0}
 .gb-pno{display:inline-block;margin-bottom:14px;background:linear-gradient(135deg,#0f7f93,#0a505e);color:#fff;font-weight:700;padding:5px 14px;border-radius:999px;font-size:13px;box-shadow:0 2px 6px rgba(15,110,128,.28)}
+.gb-vtag{display:inline-block;margin:0 0 12px 8px;background:#e7f6ea;color:#17633a;border:1px solid #bfe4c8;font-weight:700;padding:4px 11px;border-radius:999px;font-size:12px;vertical-align:middle}
 .gb-body{background:linear-gradient(180deg,#f3fbfd,#eef7fb)}
-/* rule / explanation text — calm dark ink, comfortable to read */
-.gb-x{padding:8px 13px;margin:5px 0;border-radius:10px;color:#1f3038}
-.gb-x:nth-of-type(even){background:rgba(15,127,147,.07)} /* visible alternating row tint (CSS only, no load) */
-/* English example / headword — clear blue-teal accent card so students spot it at a glance */
-.gb-x.en,.gb-x:has(.gb-bn){font-weight:700;color:#07506a;background:linear-gradient(90deg,#d4eef5,#eaf8fb);border-left:5px solid #0f7f93;border-radius:0 11px 11px 0;padding:9px 13px;margin:10px 0 3px;box-shadow:0 1px 3px rgba(15,110,128,.1)}
+/* RULE / definition — warm "book paper" card, dark ink: clearly different from the cool coloured blocks */
+.gb-x{padding:9px 14px;margin:7px 0;border-radius:9px;color:#243039;background:#fbf8f1;border:1px solid #ece4d3;border-left:4px solid #c9b68c;font-weight:500}
+.gb-x:nth-of-type(even){background:#f6f1e6}
+/* NOTE / "মনে রাখুন" — bright highlighter card so tips pop out */
+.gb-x.note{background:#fff6c0;border:1px solid #ecd36f;border-left:5px solid #e0ad00;color:#574600;font-weight:700}
+.gb-x.note::before{content:"💡 "}
+/* EXAMPLE (English line) — clear BLUE so an example never looks like a rule */
+.gb-x.en,.gb-x:has(.gb-bn){font-weight:700;color:#0b3e8f;background:#e9f1fd;border:1px solid #c6dcfa;border-left:5px solid #1f66d0;border-radius:0 11px 11px 0;padding:9px 13px;margin:11px 0 3px}
 .gk-h{font-weight:800}
-/* Bangla meaning — clear, friendly green tone */
-.gb-bn{font-weight:600;color:#1f6b45;background:linear-gradient(90deg,#def2e4,#eef9f1);border-left:5px solid #44a86b;padding:6px 13px;margin:4px 0 2px;border-radius:0 9px 9px 0;font-size:.95em}
-.gb-bn.wait{color:var(--mute);background:none;border-left-color:var(--line)}
+/* MEANING (Bangla) — clear GREEN, distinct from the blue example */
+.gb-bn{font-weight:600;color:#17633a;background:#e7f6ea;border:1px solid #bfe4c8;border-left:5px solid #2e9e55;padding:6px 13px;margin:5px 0 2px;border-radius:0 9px 9px 0;font-size:.95em}
+.gb-bn.wait{color:var(--mute);background:none;border:0;border-left:3px solid var(--line)}
 .nobn .gb-bn{display:none}
-/* MCQ block — amber/brown so questions stand out from rules */
-.gb-q{margin:18px 0;padding:15px 17px;border:1px solid #efd49c;border-radius:13px;background:linear-gradient(180deg,#fff7e4,#fff1d6);border-left:5px solid #e6a417;box-shadow:0 1px 4px rgba(210,150,20,.12)}
-.gb-qt{font-weight:800;font-size:16.5px;line-height:1.6;margin-bottom:6px;color:#8a4b00}
+/* MCQ / practice — PURPLE card so questions stand apart from vocabulary */
+.gb-q{margin:18px 0;padding:15px 17px;border:1px solid #d9c9f2;border-radius:13px;background:#f5effd;border-left:5px solid #7a44c6}
+.gb-qt{font-weight:800;font-size:16.5px;line-height:1.6;margin-bottom:6px;color:#4a2591}
 .gb-ans{margin-top:8px;color:var(--ok);font-size:15px;font-weight:700;background:var(--okbg);padding:6px 10px;border-radius:8px;display:inline-block}
 .gb-body .say{padding:0 4px;font-size:14px}
-/* word / meaning lists — colourful card with clearly visible striped rows */
-.gb-wl{margin:10px 0;padding:6px 14px;background:linear-gradient(180deg,#eaf6fb,#f6fcfe);border:1px solid #bfe0ea;border-left:5px solid #0f7f93;border-radius:0 12px 12px 0;box-shadow:0 1px 4px rgba(15,110,128,.1)}
-.gb-wl .gb-wi{padding:7px 8px;border-radius:7px;border-bottom:1px solid #d6ecf2;color:#1f3038;font-weight:600}
-.gb-wl .gb-wi:nth-child(even){background:rgba(15,127,147,.08)}
+/* WORD / vocabulary lists — AMBER card with clearly visible striped rows */
+.gb-wl{margin:10px 0;padding:6px 14px;background:#fff6e2;border:1px solid #f0d79a;border-left:5px solid #e09a1f;border-radius:0 12px 12px 0}
+.gb-wl .gb-wi{padding:7px 8px;border-radius:7px;border-bottom:1px solid #f0dcad;color:#5c4612;font-weight:600}
+.gb-wl .gb-wi:nth-child(even){background:#fdedc8}
 .gb-wl .gb-wi:last-child{border-bottom:0}
-.gk-h{font-weight:800;font-size:18.5px;color:#07506a;margin-top:12px;padding:6px 12px;border-radius:9px;background:linear-gradient(90deg,#d4eef5,#eef9fc);border-left:5px solid #0f7f93;border-bottom:0}
+/* HEADING — strong MAROON title bar, like a textbook section head */
+.gk-h{font-weight:800;font-size:18.5px;color:#8c1d33;margin-top:14px;padding:7px 13px;border-radius:9px;background:#fdeaee;border:1px solid #f3c6d1;border-left:5px solid #b32447;border-bottom:0}
 .gk-q{font-weight:800;color:#8a4b00}.gk-o{padding-left:14px}.gk-a{color:var(--ok);font-weight:700}
 </style>
 </head>
@@ -3254,7 +3264,7 @@ admission: ['আগে HSC এর মূল বই ভালো করে শে
 bcs: ['সিলেবাস প্রিন্ট করে প্রতিটা টপিক শেষ হলে টিক দাও।', 'বাংলা ও ইংরেজি সাহিত্য: লেখক-বই-সাল টেবিল বানিয়ে মুখস্থ করো।', 'গণিত ও মানসিক দক্ষতা: প্রতিদিন ২০-৩০টা সমস্যা।', 'সাম্প্রতিক বিষয়: প্রতিদিন পত্রিকা/মাসিক কারেন্ট অ্যাফেয়ার্স।', 'বিগত BCS প্রশ্ন বিশ্লেষণ সবচেয়ে জরুরি।', 'সপ্তাহে ২টা পূর্ণ মডেল টেস্ট (২০০ নম্বর, ২ ঘণ্টা)।']
 };
 const GENERAL_TIPS = ['🍅 ২৫ মিনিট পড়া + ৫ মিনিট বিরতি (Pomodoro) মনোযোগ বাড়ায়।', '📵 পড়ার সময় ফোন অন্য রুমে রাখো।', '🔁 আজকের পড়া রাতে ৫ মিনিট, ৩ দিন পর আবার ১০ মিনিট রিভিশন দাও।', '✍️ পড়ে নিজে নিজে লিখে দেখো, শুধু চোখ বুলালে মনে থাকে না।', '😴 রাতে ৭-৮ ঘণ্টা ঘুম, সকালে কঠিন বিষয়।', '💧 পানি খাও, হাঁটো। শরীর ভালো থাকলে মাথাও ভালো চলে।'];
-let studyTab = 'routine', pomo = null;
+let studyTab = 'routine', pomo = null, swatch = null;
 /* ---------- পড়ার সময় সার্ভারে সেভ (study-time logging) ---------- */
 let STUDY = { acc: 0, min: null };
 async function studyBeatSend(force) {
@@ -3270,6 +3280,34 @@ function studyTick() { STUDY.acc++; if (STUDY.acc >= 180) studyBeatSend(); }
 if (!window.__STUDY_WIRED) { window.__STUDY_WIRED = 1; document.addEventListener('visibilitychange', () => { if (document.hidden) studyBeatSend(true); }); window.addEventListener('pagehide', () => studyBeatSend(true)); }
 function stimeToday() { const s = store.get('stime', null); return s && s.day === todayKey() ? s : null; }
 const fmtMin = m => { m = Math.max(0, Math.round(m || 0)); return m >= 60 ? Math.floor(m / 60) + 'h ' + (m % 60) + 'min' : m + 'min'; };
+/* ---------- 📖 পড়া শুরু/শেষ: open-ended study stopwatch (counts up, keeps running while you read any page) ---------- */
+const swFmt = s => { const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), se = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(se).padStart(2, '0'); };
+function swFloatHtml() {
+  let el = document.getElementById('swFloat');
+  if (!swatch || !swatch.run) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'swFloat'; el.className = 'sw-float'; document.body.appendChild(el); el.onclick = swStop; }
+  el.innerHTML = '<span class="sw-dot"></span>📖 পড়ছো · <b>' + swFmt(swatch.sec) + '</b> &nbsp;⏹ থামাও';
+}
+function swReflect() { const g = document.getElementById('swGo'), run = !!(swatch && swatch.run); if (g) { g.textContent = run ? '⏹ পড়া শেষ' : '📖 পড়া শুরু'; g.classList.toggle('warm', run); } const c = document.getElementById('swClock'); if (c) c.textContent = swFmt(swatch ? swatch.sec : 0); swFloatHtml(); }
+function swStart() {
+  const me = getMe(); if (!me.roll || !me.token) { toast('আগে প্রোফাইল বানিয়ে লগইন করো'); studentProfile(); return; }
+  if (!swatch) swatch = { sec: 0, run: false, iv: null };
+  if (swatch.run) return;
+  swatch.run = true;
+  swatch.iv = setInterval(() => { swatch.sec++; studyTick(); const c = document.getElementById('swClock'); if (c) c.textContent = swFmt(swatch.sec); swFloatHtml(); }, 1000);
+  studyBeatSend(true); // let friends see you're studying soon
+  toast('পড়া শুরু ⏱ — বই/নোট খুলে পড়ো, শেষে ⏹ চাপো');
+  swReflect();
+}
+function swStop() {
+  if (!swatch || !swatch.run) return;
+  clearInterval(swatch.iv); swatch.run = false;
+  const secs = swatch.sec; swatch.sec = 0;
+  studyBeatSend(true); markStudied();
+  swReflect();
+  toast('পড়া শেষ ✓ ' + Math.max(1, Math.round(secs / 60)) + ' মিনিট যোগ হলো 🎉');
+  setTimeout(() => { const t = document.getElementById('swTot'); const stt = stimeToday(); if (t && stt) t.innerHTML = 'আজ পড়েছো: <b>' + fmtMin(stt.today) + '</b> · মোট <b>' + fmtMin(stt.total) + '</b>'; }, 900);
+}
 async function studyPage() {
 stopTimer(); await siteReady; paintNav('study');
 hero('📅 রুটিন ও পড়ার গাইড', 'নিজের রুটিন বানাও, ফোকাস টাইমার চালাও, প্রতিদিন একটু একটু করে এগিয়ে যাও।', false);
@@ -3391,8 +3429,15 @@ async function matesPane(P) {
 }
 function timerPane(P) {
 const mins = store.get('pomoLen', 25), cnt = store.get('pomo_' + todayKey(), 0);
-P.innerHTML = '<div class="card pomo"><div class="row" style="justify-content:center;gap:8px">' + [25, 45, 60].map(m => '<button class="subc' + (m === mins ? ' on' : '') + '" data-pl="' + m + '">' + m + ' মিনিট</button>').join('') + '</div><div class="clock" id="pClock">' + mins + ':00</div><div class="small mute" id="pState">পড়ার সময়। ফোন দূরে রাখো 📵</div>' +
+const stt = stimeToday();
+P.innerHTML = '<div class="card pomo sw-card"><div class="small mute" style="text-align:center;line-height:1.7">📖 এখনই পড়তে বসেছো? <b>পড়া শুরু</b>তে চাপো — বই/নোট খুলে পড়ো, শেষে <b>⏹ পড়া শেষ</b>। তোমার পড়ার সময় গোনা হবে আর বন্ধুরা দেখবে তুমি পড়ছো।</div>' +
+'<div class="clock" id="swClock">0:00</div>' +
+'<div class="row" style="justify-content:center;margin-top:8px"><button class="btn big" id="swGo">📖 পড়া শুরু</button></div>' +
+'<p class="small mute" id="swTot" style="text-align:center;margin:14px 0 0">' + (stt ? 'আজ পড়েছো: <b>' + fmtMin(stt.today) + '</b> · মোট <b>' + fmtMin(stt.total) + '</b>' : 'পড়া শুরু করলে এখানে আজকের সময় দেখাবে।') + '</p></div>' +
+'<div class="card pomo" style="margin-top:14px"><div class="small mute" style="text-align:center">🍅 অথবা Pomodoro — নির্দিষ্ট সময় ধরে পড়ো</div><div class="row" style="justify-content:center;gap:8px;margin-top:10px">' + [25, 45, 60].map(m => '<button class="subc' + (m === mins ? ' on' : '') + '" data-pl="' + m + '">' + m + ' মিনিট</button>').join('') + '</div><div class="clock" id="pClock">' + mins + ':00</div><div class="small mute" id="pState">পড়ার সময়। ফোন দূরে রাখো 📵</div>' +
 '<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="pGo">▶ শুরু</button><button class="btn ghost" id="pReset">↺ রিসেট</button></div><p style="margin:16px 0 0">আজ শেষ করেছো: <b id="pCnt">' + cnt + '</b> টা সেশন 🍅</p></div>';
+const swGo = document.getElementById('swGo'); if (swGo) swGo.onclick = () => (swatch && swatch.run) ? swStop() : swStart();
+swReflect();
 const clock = document.getElementById('pClock'), stEl = document.getElementById('pState'), go = document.getElementById('pGo');
 if (pomo && pomo.iv) clearInterval(pomo.iv);
 pomo = { left: mins * 60, run: false, rest: false, iv: null };
@@ -4247,6 +4292,8 @@ P.onclick = e => { const b = e.target.closest('[data-gbt]'); if (b) { GB.listY =
 }
 // split an MCQ option line like "a) a subject b) an adverb c) an object d) a pronoun Ans:d" → clean options + answer
 // skip scanned page-footer noise like "MASTER | 174" or "174 | Master English"
+// a line that is a "remember this" tip → highlighter note card
+function gbNote(s) { return /মনে রাখ|মনে রেখো|মনে রাখার|কৌশল|লক্ষ(্য)? রাখ|Note\s*[:\-]|Remember/i.test(String(s || '')); }
 function gbNoise(s) {
   const t = String(s || '').trim();
   if (!t) return true;
@@ -4286,7 +4333,7 @@ function gbParseOpts(lines) {
 function gbBlock(b, i, bn, qs) {
 const say = s => s.length < 400 ? ' <button class="say" data-say="' + esc(s.replace(/\[[^\]]*\]/g, '')) + '" aria-label="Listen">🔊</button>' : '';
 const bnHtml = bn[i] != null ? '<div class="gb-bn">' + esc(bn[i]).replace(/\n/g, '<br>') + '</div>' : (bn._wait && (Array.isArray(b) ? b[1] : b.e)) ? '<div class="gb-bn wait">…</div>' : '';
-if (Array.isArray(b)) return '<div class="gb-x' + (b[1] ? ' en' : '') + '">' + esc(b[0]) + (b[1] ? say(b[0]) : '') + bnHtml + '</div>';
+if (Array.isArray(b)) return '<div class="gb-x' + (b[1] ? ' en' : (gbNote(b[0]) ? ' note' : '')) + '">' + esc(b[0]) + (b[1] ? say(b[0]) : '') + bnHtml + '</div>';
 const q = b.k != null && qs ? qs[b.k] : null, L = 'abcde';
 // build clean one-per-line options with the correct one highlighted (reading mode)
 const gbClean = s => String(s == null ? '' : s).replace(/[~*_]{1,}/g, ' ').replace(/\s+/g, ' ').replace(/^[\s,;]+|[\s,;]+$/g, '').trim();
@@ -4347,12 +4394,12 @@ const clHtml = cl => cl.L.map(([s, k, bn]) => {
   if (gbNoise(s)) return ''; // hide scanned page-footer noise (e.g. "MASTER | 174")
   if (k === 'o') { const oh = clOpt(s); if (oh) return oh; } // options: one per line, answer highlighted, skip redundant bn
   if (k !== 'o') { const wl = gbWordList(s); if (wl) return wl + (bn ? '<div class="gb-bn">' + esc(bn).replace(/\n/g, '<br>') + '</div>' : ''); } // word/meaning lists → neat rows
-  return '<div class="gb-x gk-' + esc(k) + '">' + esc(s) + (bn ? ' <button class="say" data-say="' + esc(s.replace(/\[[^\]]*\]/g, '').slice(0, 400)) + '" aria-label="Listen">🔊</button><div class="gb-bn">' + esc(bn).replace(/\n/g, '<br>') + '</div>' : '') + '</div>';
+  return '<div class="gb-x gk-' + esc(k) + (gbNote(s) ? ' note' : '') + '">' + esc(s) + (bn ? ' <button class="say" data-say="' + esc(s.replace(/\[[^\]]*\]/g, '').slice(0, 400)) + '" aria-label="Listen">🔊</button><div class="gb-bn">' + esc(bn).replace(/\n/g, '<br>') + '</div>' : '') + '</div>';
 }).join('');
 const paint = () => {
 const ocr = pg.b.map((b, i) => gbBlock(b, i, pg.bn || { _wait: pg.bnWait }, qsRaw)).join('');
 const hasQ = pg.cl ? pg.cl.m.length : pg.b.some(b => !Array.isArray(b) && b.k != null);
-body.innerHTML = '<div class="small mute gb-pno">📖 বইয়ের পৃষ্ঠা ' + pg.p + (pg.cl ? ' · ✨ আসল পৃষ্ঠা দেখে পরিষ্কার করা' : '') + '</div>' +
+body.innerHTML = '<div class="small mute gb-pno">📖 বইয়ের পৃষ্ঠা ' + pg.p + (pg.cl ? ' · ✨ আসল পৃষ্ঠা দেখে পরিষ্কার করা' : '') + '</div><div class="gb-vtag">🎨 নতুন রঙ v3</div>' +
 (pg.clWait ? '<p class="notice">🤖 AI আসল স্ক্যান পৃষ্ঠা দেখে লেখাগুলো পরিষ্কার করছে আর বাংলা অর্থ লিখছে… (৩০-৬০ সেকেন্ড)। ততক্ষণ স্ক্যানের লেখা দেখো।</p>' : '') +
 (pg.clErr ? '<p class="notice">' + esc(pg.clErr) + '</p>' : '') +
 (pg.cl ? clHtml(pg.cl) + '<details style="margin-top:12px"><summary class="small mute">স্ক্যান থেকে পাওয়া পুরোনো লেখা দেখাও</summary>' + ocr + '</details>' : ocr) +
