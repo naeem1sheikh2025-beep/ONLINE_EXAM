@@ -2304,7 +2304,17 @@ const keys = ['brand', 'aiName', 'name', 'role', 'org', 'contact', 'about', 'pho
 document.getElementById('saveSite').onclick = async ev => {
 const s = {}; keys.forEach(k => { s[k] = document.getElementById('st_' + k).value.trim(); });
 ev.target.disabled = true;
-try { const out = await api('saveSite', PW, s); SITE = Object.assign(SITE, out || s); applySite(); store.set('site', SITE); toast('Profile saved ✓'); }
+try {
+const previous = Object.assign({}, SITE);
+const out = await api('saveSite', PW, s);
+let persisted = out || s;
+try { persisted = await api('getSite'); } catch (e) {}
+persisted = Object.assign(previous, persisted || s);
+SITE = persisted;
+applySite();
+store.set('site', SITE);
+toast('Profile saved permanently ✓');
+}
 catch (e) { toast(e.message); }
 ev.target.disabled = false;
 };
@@ -2312,11 +2322,30 @@ const keep = () => { keys.forEach(k => { SITE[k] = document.getElementById('st_'
 document.getElementById('phFile').onchange = async e => {
 const file = e.target.files[0]; e.target.value = ''; if (!file) return;
 toast('ছবি Save হচ্ছে…');
-try { const d = await shrinkPhoto(file); await api('savePhoto', PW, d); keep(); SITE.photo = d; toast('ছবি Save হয়েছে ✓'); paneSettings(); }
+try {
+const d = await shrinkPhoto(file);
+await api('savePhoto', PW, d);
+keep();
+SITE.photo = d;
+store.set('site', SITE);
+try { const persisted = await api('getSite'); if (persisted) { SITE = Object.assign(SITE, persisted); store.set('site', SITE); } } catch (e) {}
+toast('ছবি permanent save হয়েছে ✓');
+paneSettings();
+}
 catch (er) { toast(er.message); }
 };
 const del = document.getElementById('phDel');
-if (del) del.onclick = async () => { try { await api('savePhoto', PW, ''); keep(); SITE.photo = ''; toast('ছবি সরানো হয়েছে'); paneSettings(); } catch (er) { toast(er.message); } };
+if (del) del.onclick = async () => {
+try {
+await api('savePhoto', PW, '');
+keep();
+SITE.photo = '';
+store.set('site', SITE);
+try { const persisted = await api('getSite'); if (persisted) { SITE = Object.assign(SITE, persisted); store.set('site', SITE); } } catch (e) {}
+toast('ছবি সরানো হয়েছে');
+paneSettings();
+} catch (er) { toast(er.message); }
+};
 }
 
 function paneStudents() {
