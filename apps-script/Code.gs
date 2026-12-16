@@ -9,7 +9,7 @@
  *   "QuestionBank": teacher questions for chapter-wise student practice
  */
 
-var EXAM_HEADERS = ['id', 'title', 'subject', 'minutes', 'open', 'showResult', 'questions', 'created', 'shuffle', 'qpart2', 'qpart3', 'qpart4', 'qpart5', 'qpart6', 'qpart7', 'qpart8', 'neg', 'section', 'lock', 'subj'];
+var EXAM_HEADERS = ['id', 'title', 'subject', 'minutes', 'open', 'showResult', 'questions', 'created', 'shuffle', 'qpart2', 'qpart3', 'qpart4', 'qpart5', 'qpart6', 'qpart7', 'qpart8', 'neg', 'section', 'lock', 'subj', 'chapter'];
 var CELL_MAX = 45000; // a Google Sheets cell holds at most 50,000 characters
 var RESULT_HEADERS = ['time', 'examId', 'examTitle', 'name', 'roll', 'score', 'total', 'percent', 'answers', 'id', 'auto', 'manual', 'checked', 'away', 'note'];
 
@@ -93,6 +93,7 @@ function parseExam_(r) {
     neg: Math.max(0, Number(r.neg) || 0),
     section: String(r.section || ''),
     subj: String(r.subj || ''),
+    chapter: String(r.chapter || ''),
     lock: String(r.lock).toUpperCase() !== 'FALSE', // empty = locked (an answer can't be changed once ticked)
     _row: r._row
   };
@@ -128,7 +129,7 @@ function listOpenExams_() {
   return rows_('Exams', EXAM_HEADERS).map(parseExam_).filter(function (x) { return x.open; })
     .map(function (x) {
       var m = 0; x.questions.forEach(function (q) { m += Number(q.marks) || 1; });
-      return { id: x.id, title: x.title, subject: x.subject, minutes: x.minutes, count: x.questions.length, marks: m, neg: x.neg, section: x.section, subj: x.subj, lock: x.lock };
+      return { id: x.id, title: x.title, subject: x.subject, minutes: x.minutes, count: x.questions.length, marks: m, neg: x.neg, section: x.section, subj: x.subj, chapter: x.chapter, lock: x.lock };
     });
 }
 
@@ -136,7 +137,7 @@ function getExam(id) {
   var x = findExam_(id);
   if (!x || !x.open) throw new Error('This exam is closed or not found.');
   return {
-    id: x.id, title: x.title, subject: x.subject, minutes: x.minutes, shuffle: x.shuffle, neg: x.neg, lock: x.lock, section: x.section, subj: x.subj,
+    id: x.id, title: x.title, subject: x.subject, minutes: x.minutes, shuffle: x.shuffle, neg: x.neg, lock: x.lock, section: x.section, subj: x.subj, chapter: x.chapter,
     questions: x.questions.map(function (q) { return { q: q.q, opts: q.opts, type: q.type || 'mcq', marks: Number(q.marks) || 1 }; })
   };
 }
@@ -261,6 +262,7 @@ function saveExam(pw, exam) {
     row.push(cell_(exam.section, 30));
     row.push(exam.lock === false ? 'FALSE' : 'TRUE');
     row.push(cell_(exam.subj, 30));
+    row.push(cell_(exam.chapter != null ? exam.chapter : '', 100));
     for (var h = 17; h <= row.length; h++) if (String(sh.getRange(1, h).getValue()) !== EXAM_HEADERS[h - 1]) sh.getRange(1, h).setValue(EXAM_HEADERS[h - 1]).setFontWeight('bold');
     if (old) sh.getRange(old._row, 1, 1, row.length).setValues([row]);
     else sh.appendRow(row);
