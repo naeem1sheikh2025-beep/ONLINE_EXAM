@@ -1154,9 +1154,10 @@ if (m) return { n: +m[1], label: 'অধ্যায় ' + String(+m[1]).replac
 return null;
 }
 function examChap(x) {
-const c = String(x.chapter == null ? '' : x.chapter);
+const c = toEnNum(String(x.chapter == null ? '' : x.chapter).trim());
 if (c === '0') return { n: 0, label: 'পুরো বিষয় (সব অধ্যায়)', whole: true };
 if (/^\d+$/.test(c)) return { n: +c, label: 'অধ্যায় ' + bnNum(+c) };
+if (c) return { n: c, label: /chapter|chap|unit|lesson|অধ্যায়|অঃ|পাঠ/i.test(c) ? c : 'অধ্যায় ' + c };
 return chapOf((x.subject || '') + ' ' + (x.title || ''));
 }
 const bnNum = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
@@ -2304,7 +2305,16 @@ const keys = ['brand', 'aiName', 'name', 'role', 'org', 'contact', 'about', 'pho
 document.getElementById('saveSite').onclick = async ev => {
 const s = {}; keys.forEach(k => { s[k] = document.getElementById('st_' + k).value.trim(); });
 ev.target.disabled = true;
-try { const out = await api('saveSite', PW, s); SITE = Object.assign(SITE, out || s); applySite(); store.set('site', SITE); toast('Profile saved ✓'); }
+try {
+const out = await api('saveSite', PW, s);
+let persisted = out || s;
+try { persisted = await api('getSite') || persisted; } catch (e) {}
+persisted = Object.assign({}, persisted || s, { photo: persisted && persisted.photo ? persisted.photo : SITE.photo });
+SITE = persisted;
+applySite();
+store.set('site', SITE);
+toast('Profile permanently saved ✓');
+}
 catch (e) { toast(e.message); }
 ev.target.disabled = false;
 };
@@ -2312,11 +2322,34 @@ const keep = () => { keys.forEach(k => { SITE[k] = document.getElementById('st_'
 document.getElementById('phFile').onchange = async e => {
 const file = e.target.files[0]; e.target.value = ''; if (!file) return;
 toast('ছবি Save হচ্ছে…');
-try { const d = await shrinkPhoto(file); await api('savePhoto', PW, d); keep(); SITE.photo = d; toast('ছবি Save হয়েছে ✓'); paneSettings(); }
+try {
+const d = await shrinkPhoto(file);
+const s = {}; keys.forEach(k => { s[k] = document.getElementById('st_' + k).value.trim(); });
+await api('saveSite', PW, s);
+await api('savePhoto', PW, d);
+keep();
+SITE.photo = d;
+store.set('site', SITE);
+try { const persisted = await api('getSite'); if (persisted) { SITE = Object.assign(SITE, persisted); store.set('site', SITE); } } catch (e) {}
+toast('ছবি permanent save হয়েছে ✓');
+paneSettings();
+}
 catch (er) { toast(er.message); }
 };
 const del = document.getElementById('phDel');
-if (del) del.onclick = async () => { try { await api('savePhoto', PW, ''); keep(); SITE.photo = ''; toast('ছবি সরানো হয়েছে'); paneSettings(); } catch (er) { toast(er.message); } };
+if (del) del.onclick = async () => {
+try {
+const s = {}; keys.forEach(k => { s[k] = document.getElementById('st_' + k).value.trim(); });
+await api('saveSite', PW, s);
+await api('savePhoto', PW, '');
+keep();
+SITE.photo = '';
+store.set('site', SITE);
+try { const persisted = await api('getSite'); if (persisted) { SITE = Object.assign(SITE, persisted); store.set('site', SITE); } } catch (e) {}
+toast('ছবি সরানো হয়েছে');
+paneSettings();
+} catch (er) { toast(er.message); }
+};
 }
 
 function paneStudents() {
@@ -2635,7 +2668,7 @@ run();
 /* ================= 🗂 QUESTION BANK ================= */
 const QB_BOARDS = ['ঢাকা', 'রাজশাহী', 'কুমিল্লা', 'যশোর', 'চট্টগ্রাম', 'বরিশাল', 'সিলেট', 'দিনাজপুর', 'ময়মনসিংহ', 'মাদ্রাসা', 'সকল বোর্ড', 'ঢাবি (DU)', 'BUET', 'মেডিকেল', 'গুচ্ছ', 'মডেল টেস্ট'];
 const QB_SRC = { teacher: '👨‍🏫 শিক্ষক', pdf: '📚 PDF', ai: '🤖 AI', book: '📖 বই' };
-const qbChLabel = c => c === '0' ? '📚 পুরো বিষয়' : c ? 'অধ্যায় ' + bnNum(c) : 'অন্যান্য';
+const qbChLabel = c => c === '0' ? '📚 পুরো বিষয়' : c ? (/chapter|chap|unit|lesson|অধ্যায়|অঃ|পাঠ/i.test(String(c)) ? String(c) : 'অধ্যায় ' + bnNum(c)) : 'অন্যান্য';
 async function qbankPage() {
 stopTimer(); await siteReady; paintNav('qbank');
 hero('🗂 প্রশ্ন ব্যাংক', 'সেকশন → বিষয় → অধ্যায় অনুযায়ী সব প্রশ্ন এক জায়গায়। উত্তর বাছাই করলেই সঠিক কিনা আর ব্যাখ্যা দেখবে, চাইলে এগুলো দিয়ে পরীক্ষাও দিতে পারবে।', false);
@@ -2724,7 +2757,7 @@ const st = T.qb;
 const secOpts = cur => SECTIONS.map(([k, ic, l]) => '<option value="' + k + '"' + (cur === k ? ' selected' : '') + '>' + ic + ' ' + l + '</option>').join('');
 pane.innerHTML = '<div class="card" style="margin-bottom:18px"><h2>🗂 প্রশ্ন ব্যাংকে প্রশ্ন যোগ করুন</h2><p class="mute small" style="margin:6px 0 12px">প্রশ্নগুলো Student দের "প্রশ্ন ব্যাংক" পেজে সেকশন → বিষয় → অধ্যায় অনুযায়ী সাজানো থাকবে। PDF থেকে তৈরি প্রশ্ন নিজে থেকেই দেখা যায়।</p>' +
 '<div class="f2"><div><label for="qbSec">Section</label><select id="qbSec">' + secOpts(st.sec) + '</select></div><div><label for="qbSub">বিষয়</label><select id="qbSub">' + subOptions(st.sec, st.sub) + '</select></div>' +
-'<div><label for="qbCh">অধ্যায়</label><select id="qbCh"><option value="">— অধ্যায় ছাড়া —</option><option value="0"' + (st.ch === '0' ? ' selected' : '') + '>📚 পুরো বিষয়</option>' + Array.from({ length: 30 }, (_, i) => '<option value="' + (i + 1) + '"' + (st.ch === String(i + 1) ? ' selected' : '') + '>অধ্যায় ' + bnNum(i + 1) + '</option>').join('') + '</select></div>' +
+'<div><label for="qbCh">অধ্যায় নম্বর / নাম</label><input type="text" id="qbCh" list="qbChL" value="' + esc(st.ch || '') + '" placeholder="যেমন: ৩ বা Mole Concept"><datalist id="qbChL"><option value="0">পুরো বিষয়</option>' + Array.from({ length: 30 }, (_, i) => '<option value="' + (i + 1) + '">অধ্যায় ' + bnNum(i + 1) + '</option>').join('') + '</datalist></div>' +
 '<div><label for="qbBd">বোর্ড / বিশ্ববিদ্যালয় (ঐচ্ছিক)</label><input type="text" id="qbBd" list="qbBdL" value="' + esc(st.board) + '" placeholder="যেমন: ঢাকা, DU"><datalist id="qbBdL">' + QB_BOARDS.map(b => '<option value="' + esc(b) + '">').join('') + '</datalist></div>' +
 '<div><label for="qbYr">সাল (ঐচ্ছিক)</label><input type="text" id="qbYr" value="' + esc(st.year) + '" placeholder="যেমন: 2024" inputmode="numeric"></div></div>' +
 '<div class="tabs" style="margin:14px 0 10px" id="qbHow">' + [['paste', '✍️ লিখে / paste করে'], ['ai', '🤖 AI দিয়ে'], ['pdf', '📚 PDF থেকে']].map(([k, l]) => '<button class="tab' + (st.how === k ? ' on' : '') + '" data-how="' + k + '">' + l + '</button>').join('') + '</div>' +
@@ -2745,6 +2778,7 @@ g('qbHow').onclick = e => { const b = e.target.closest('[data-how]'); if (b) { k
 const addBulkText = async (text, m, pfx) => {
 const pr = qbParseTagged(text);
 if (!pr.qs.length) throw new Error('কোনো প্রশ্ন বোঝা যায়নি। নিয়ম মতো লিখুন।');
+pr.qs.forEach(q => { if (!q.ch) q.ch = m.chapter || ''; });
 const nCh = new Set(pr.qs.map(q => q.ch).filter(Boolean)).size;
 const r = await qbAddChunked(pr.qs, m, (done, total) => { if (total > 200) msg((pfx || '') + '⏳ যোগ হচ্ছে… ' + done + '/' + total); });
 if (pr.noAns) toast('⚠ ' + pr.noAns + 'টা প্রশ্নে উত্তর পাওয়া যায়নি, প্রথম অপশন ধরা হয়েছে');
@@ -2853,7 +2887,7 @@ function paneTPdfs() {
 const d = T.data, pane = document.getElementById('pane'), pdfs = d.pdfs || [];
 const secOpts = cur => SECTIONS.map(([k, ic, l]) => '<option value="' + k + '"' + (cur === k ? ' selected' : '') + '>' + ic + ' ' + l + '</option>').join('');
 pane.innerHTML = '<div class="card" style="margin-bottom:18px"><h2>📤 PDF দিন → Student রা পরীক্ষা দেবে</h2><p class="mute small" style="margin:6px 0 14px">PDF আপনার Google Drive এর "Online Exam PDFs" ফোল্ডারে থাকবে। Student রা পড়তে পারবে, আর AI দিয়ে PDF থেকে প্র্যাকটিস প্রশ্ন বানাতে পারবেন।</p>' +
-'<div class="f2"><div><label for="pT">PDF এর নাম</label><input type="text" id="pT" placeholder="e.g. Chapter 3 - Mole concept note"></div><div><label for="pSec">Section</label><select id="pSec">' + secOpts(T.pSec || 'ssc') + '</select></div><div><label for="pSub">বিষয় · Subject</label><select id="pSub">' + subOptions(T.pSec || 'ssc', T.pSub || secSubs(T.pSec || 'ssc')[0]) + '</select></div>' + '<div><label for="pCh">অধ্যায়</label><select id="pCh"><option value="">নাম থেকে বুঝে নাও</option><option value="0">📚 পুরো বিষয়</option>' + Array.from({ length: 30 }, (_, i) => '<option value="' + (i + 1) + '">অধ্যায় ' + bnNum(i + 1) + '</option>').join('') + '</select></div>' + '</div>' +
+'<div class="f2"><div><label for="pT">PDF এর নাম</label><input type="text" id="pT" placeholder="e.g. Chapter 3 - Mole concept note"></div><div><label for="pSec">Section</label><select id="pSec">' + secOpts(T.pSec || 'ssc') + '</select></div><div><label for="pSub">বিষয় · Subject</label><select id="pSub">' + subOptions(T.pSec || 'ssc', T.pSub || secSubs(T.pSec || 'ssc')[0]) + '</select></div>' + '<div><label for="pCh">অধ্যায় নম্বর / নাম</label><input type="text" id="pCh" list="pChL" value="' + esc(T.pCh || '') + '" placeholder="যেমন: ৩ বা Mole Concept"><datalist id="pChL"><option value="0">পুরো বিষয়</option>' + Array.from({ length: 30 }, (_, i) => '<option value="' + (i + 1) + '">অধ্যায় ' + bnNum(i + 1) + '</option>').join('') + '</datalist></div>' + '</div>' +
 '<div class="row" style="margin-top:14px"><label class="btn" style="margin:0">⬆ PDF আপলোড (১৫ MB পর্যন্ত)<input type="file" id="pFile" accept="application/pdf,.pdf" hidden></label><span class="mute small">অথবা</span><input type="text" id="pLink" placeholder="Google Drive লিংক paste করুন" style="flex:1;min-width:200px"><button class="btn ghost" id="pAddL">লিংক যোগ করুন</button></div>' +
 '<div class="autox"><label class="switch" style="margin:0"><input type="checkbox" id="pAx"' + (store.get('pAx', true) ? ' checked' : '') + '> 📝 প্রশ্ন তৈরি হলেই নিজে থেকে Student দের জন্য পরীক্ষা চালু করো</label><div class="row" style="gap:6px;align-items:center"><span class="small">সময়</span><input type="number" id="pAm" min="0" value="' + store.get('pAm', 20) + '" style="width:80px;margin:0"><span class="small">মিনিট</span></div></div>' +
 '<p class="small mute" style="margin:8px 0 0">PDF দিলে AI ২০টা প্রশ্ন বানাবে। Student রা সেটা দিয়ে <b>📝 চলমান পরীক্ষা</b> (টিক দিলে), <b>🎯 Practice</b>, <b>📚 PDF</b> আর <b>🗂 প্রশ্ন ব্যাংক</b> এ পরীক্ষা দিতে পারবে।</p><div id="pMsg"></div></div>' +
@@ -2874,6 +2908,7 @@ const meta = () => ({ title: document.getElementById('pT').value.trim(), section
 const msg = (t, bad) => { document.getElementById('pMsg').innerHTML = '<p class="notice' + (bad ? ' err' : '') + '" style="margin-top:12px">' + esc(t) + '</p>'; };
 document.getElementById('pSec').onchange = e => { T.pSec = e.target.value; const v = document.getElementById('pSub').value; document.getElementById('pSub').innerHTML = subOptions(e.target.value, secSubs(e.target.value).includes(v) ? v : secSubs(e.target.value)[0]); T.pSub = document.getElementById('pSub').value; };
 document.getElementById('pSub').onchange = e => { T.pSub = e.target.value; };
+document.getElementById('pCh').onchange = e => { T.pCh = e.target.value.trim(); };
 document.getElementById('pFile').onchange = e => {
 const f = e.target.files[0]; e.target.value = ''; if (!f) return;
 if (f.size > 15 * 1024 * 1024) return msg('PDF টি ১৫ MB এর বেশি। Google Drive এ রেখে লিংক দিন।', true);
@@ -2944,7 +2979,7 @@ m.querySelectorAll('[data-rq]').forEach(x => x.onclick = async () => { qs = qs.f
 };
 drawQ();
 } else if (b.dataset.pedit) {
-const m = modal('<h3>✏️ PDF এর নাম / Section / বিষয় / অধ্যায়</h3><label for="eT">নাম</label><input type="text" id="eT" value="' + esc(p.title) + '"><div class="f2" style="margin-top:10px"><div><label for="eSec">Section</label><select id="eSec">' + secOpts(secKey(p.section)) + '</select></div><div><label for="eSub">বিষয়</label><select id="eSub">' + subOptions(secKey(p.section), secSubs(secKey(p.section)).includes(subKey(p.subj)) ? subKey(p.subj) : secSubs(secKey(p.section))[0]) + '</select></div><div><label for="eCh">অধ্যায়</label><select id="eCh"><option value="">নাম থেকে বুঝে নাও</option><option value="0"' + (p.chapter === '0' ? ' selected' : '') + '>📚 পুরো বিষয়</option>' + Array.from({ length: 30 }, (_, i) => '<option value="' + (i + 1) + '"' + (String(p.chapter) === String(i + 1) ? ' selected' : '') + '>অধ্যায় ' + bnNum(i + 1) + '</option>').join('') + '</select></div></div><div class="row" style="margin-top:14px"><button class="btn" id="yes">Save ✓</button><button class="btn ghost" id="no">Cancel</button></div>');
+const m = modal('<h3>✏️ PDF এর নাম / Section / বিষয় / অধ্যায়</h3><label for="eT">নাম</label><input type="text" id="eT" value="' + esc(p.title) + '"><div class="f2" style="margin-top:10px"><div><label for="eSec">Section</label><select id="eSec">' + secOpts(secKey(p.section)) + '</select></div><div><label for="eSub">বিষয়</label><select id="eSub">' + subOptions(secKey(p.section), secSubs(secKey(p.section)).includes(subKey(p.subj)) ? subKey(p.subj) : secSubs(secKey(p.section))[0]) + '</select></div><div><label for="eCh">অধ্যায় নম্বর / নাম</label><input type="text" id="eCh" list="eChL" value="' + esc(p.chapter || '') + '" placeholder="যেমন: ৩ বা Mole Concept"><datalist id="eChL"><option value="0">পুরো বিষয়</option>' + Array.from({ length: 30 }, (_, i) => '<option value="' + (i + 1) + '">অধ্যায় ' + bnNum(i + 1) + '</option>').join('') + '</datalist></div></div><div class="row" style="margin-top:14px"><button class="btn" id="yes">Save ✓</button><button class="btn ghost" id="no">Cancel</button></div>');
 m.querySelector('#eSec').onchange = e => { const v = m.querySelector('#eSub').value; m.querySelector('#eSub').innerHTML = subOptions(e.target.value, secSubs(e.target.value).includes(v) ? v : secSubs(e.target.value)[0]); };
 m.querySelector('#no').onclick = closeModal;
 m.querySelector('#yes').onclick = async ev => { ev.target.disabled = true; try { await api('setPdfMeta', PW, p.id, { title: m.querySelector('#eT').value.trim(), section: m.querySelector('#eSec').value, subj: m.querySelector('#eSub').value, chapter: m.querySelector('#eCh').value }); closeModal(); toast('Saved ✓'); await loadDash(true); } catch (er) { toast(er.message); ev.target.disabled = false; } };
