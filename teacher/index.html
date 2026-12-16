@@ -2894,7 +2894,7 @@ pane.innerHTML = '<div class="card" style="margin-bottom:18px"><h2>📤 PDF দ�
 '<p class="small mute" style="margin:8px 0 0">PDF দিলে AI ২০টা প্রশ্ন বানাবে। Student রা সেটা দিয়ে <b>📝 চলমান পরীক্ষা</b> (টিক দিলে), <b>🎯 Practice</b>, <b>📚 PDF</b> আর <b>🗂 প্রশ্ন ব্যাংক</b> এ পরীক্ষা দিতে পারবে।</p><div id="pMsg"></div></div>' +
 '<div class="card"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px"><h2>আমার PDF গুলো (' + pdfs.length + ')</h2>' + (d.aiKey && pdfs.some(p => !p.qcount) ? '<button class="btn sm warm" id="pBulk">🤖 প্রশ্ন নেই এমন ' + pdfs.filter(p => !p.qcount).length + 'টা PDF এর প্রশ্ন বানাও</button>' : '') + '</div>' + (pdfs.length ? '<div class="scroll"><table class="stack"><thead><tr><th>PDF</th><th>Section / Subject</th><th class="n">প্রশ্ন</th><th></th></tr></thead><tbody>' +
 pdfs.map(p => '<tr><td data-l="PDF"><b>' + esc(p.title) + '</b><div class="small mute">' + fmtSize(p.size) + ' · ' + esc(fmtTime(p.created)) + '</div></td><td data-l="Section"><span class="tag sect-' + secKey(p.section) + '">' + esc(secLabel(p.section)) + '</span> <span class="tag sub-' + subKey(p.subj) + '">' + esc(subLabel(p.subj)) + '</span>' + (() => { const c = examChap(p); return c ? ' <span class="tag chtag' + (c.whole ? ' whole' : '') + '">' + esc(c.whole ? 'পুরো বিষয়' : c.label) + '</span>' : ''; })() + '</td><td class="n" data-l="প্রশ্ন"><b>' + p.qcount + '</b>' + (T.genBusy && T.genBusy[p.id] ? '<div class="small" style="color:var(--teal2)">🤖 তৈরি হচ্ছে…</div>' : '') + '</td>' +
-'<td data-l=""><div class="row" style="gap:6px"><a class="btn sm ghost" href="' + pdfView(p.fileId) + '" target="_blank" rel="noopener">Open</a><button class="btn sm warm" data-gen="' + esc(p.id) + '">🤖 AI প্রশ্ন বানাও</button>' + (p.qcount ? '<button class="btn sm ghost" data-qv="' + esc(p.id) + '">প্রশ্ন দেখুন</button><button class="btn sm ghost" data-mkx="' + esc(p.id) + '">Exam বানাও</button>' : '') + '<button class="btn sm ghost" data-pedit="' + esc(p.id) + '">✏️ বিষয়</button><button class="btn sm danger" data-pdel="' + esc(p.id) + '">Delete</button></div></td></tr>').join('') + '</tbody></table></div>'
+'<td data-l=""><div class="row" style="gap:6px"><a class="btn sm ghost" href="' + pdfView(p.fileId) + '" target="_blank" rel="noopener">Open</a><button class="btn sm warm" data-gen="' + esc(p.id) + '">🤖 AI প্রশ্ন বানাও</button><button class="btn sm ghost" data-ppaste="' + esc(p.id) + '">✍️ প্রশ্ন Paste</button>' + (p.qcount ? '<button class="btn sm ghost" data-qv="' + esc(p.id) + '">প্রশ্ন দেখুন</button><button class="btn sm ghost" data-mkx="' + esc(p.id) + '">Exam বানাও</button>' : '') + '<button class="btn sm ghost" data-pedit="' + esc(p.id) + '">✏️ বিষয়</button><button class="btn sm danger" data-pdel="' + esc(p.id) + '">Delete</button></div></td></tr>').join('') + '</tbody></table></div>'
 : '<div class="empty">এখনো কোনো PDF নেই।</div>') + '</div>';
 const bulk = document.getElementById('pBulk');
 if (bulk) bulk.onclick = async () => {
@@ -2939,7 +2939,31 @@ toast('📝 "' + title + '" পরীক্ষা চালু হয়েছ�
 document.getElementById('pAddL').onclick = async ev => { const mt = meta(); mt.link = document.getElementById('pLink').value.trim(); if (!mt.link) return msg('আগে লিংক paste করুন।', true); ev.target.disabled = true; try { const nid = await api('addPdfLink', PW, mt); toast('PDF যোগ হয়েছে ✓'); await loadDash(true); autoGen(nid, mt); } catch (er) { msg(er.message, true); ev.target.disabled = false; } };
 pane.onclick = async e => {
 const b = e.target.closest('button'); if (!b) return;
-const p = pdfs.find(x => x.id === (b.dataset.gen || b.dataset.qv || b.dataset.mkx || b.dataset.pdel || b.dataset.pedit));
+const p = pdfs.find(x => x.id === (b.dataset.gen || b.dataset.qv || b.dataset.mkx || b.dataset.pdel || b.dataset.pedit || b.dataset.ppaste));
+if (b.dataset.ppaste) {
+const m = modal('<h3>✍️ PDF-এর জন্য প্রশ্ন Paste করুন</h3><p class="mute small">প্রশ্নের আগে <b>অধ্যায় ৩</b> বা <b>Chapter 3</b> লিখলে প্রশ্নগুলো সেই অধ্যায়ে নিজে থেকেই সাজবে।</p><label for="pptCh">অধ্যায় নম্বর / নাম</label><input type="text" id="pptCh" list="pptChL" value="' + esc(p.chapter || '') + '" placeholder="যেমন: ৩ বা Mole Concept"><datalist id="pptChL"><option value="0">পুরো বিষয়</option>' + Array.from({ length: 30 }, (_, i) => '<option value="' + (i + 1) + '">অধ্যায় ' + bnNum(i + 1) + '</option>').join('') + '</datalist><label for="pptTx" style="margin-top:10px">প্রশ্ন Paste করুন</label><textarea id="pptTx" rows="12" placeholder="অধ্যায় ৩\n১. প্রশ্ন?\nক)...\nখ)...\nগ)...\nঘ)...\nউত্তর: খ\nব্যাখ্যা: ..."></textarea><label class="switch" style="margin-top:8px"><input type="checkbox" id="pptAdd" checked> আগের প্রশ্নগুলো রেখে নতুন প্রশ্ন যোগ করো</label><div id="pptOut"></div><div class="row" style="margin-top:14px"><button class="btn warm" id="yes">Save প্রশ্ন ✓</button><button class="btn ghost" id="no">Cancel</button></div>');
+m.querySelector('#no').onclick = closeModal;
+m.querySelector('#yes').onclick = async ev => {
+ev.target.disabled = true;
+const ch = m.querySelector('#pptCh').value.trim();
+try {
+const pr = qbParseTagged(m.querySelector('#pptTx').value);
+if (!pr.qs.length) throw new Error('কোনো সঠিক MCQ পাওয়া যায়নি। প্রশ্ন, ৪টা অপশন ও উত্তর দিন।');
+const pqs = pr.qs.map(q => Object.assign({}, q, { ch: q.ch || ch, type: 'mcq', marks: 1 }));
+let old = [];
+if (m.querySelector('#pptAdd').checked) { const cur = await api('getPdfQuestions', p.id); old = cur.questions || []; }
+const all = old.concat(pqs.map(q => ({ q: q.q, opts: q.opts, correct: q.correct, exp: q.exp || '', type: 'mcq', marks: 1 })));
+await api('setPdfMeta', PW, p.id, { title: p.title, section: p.section, subj: p.subj, chapter: ch });
+await api('setPdfQuestions', PW, p.id, all);
+for (let i = 0; i < pqs.length; i += 200) {
+await api('qbAdd', PW, { section: p.section, subj: p.subj, chapter: ch, src: 'pdf' }, pqs.slice(i, i + 200));
+}
+closeModal();
+toast('✓ ' + pqs.length + 'টা প্রশ্ন সেভ হয়েছে' + (ch ? ' · অধ্যায় ' + bnNum(ch) : ''));
+await loadDash(true);
+} catch (er) { m.querySelector('#pptOut').innerHTML = '<p class="notice err" style="margin-top:12px">' + esc(er.message) + '</p>'; ev.target.disabled = false; }
+};
+} else
 if (b.dataset.gen) {
 const m = modal('<h3>🤖 AI দিয়ে প্রশ্ন বানাও</h3><p class="mute small">"' + esc(p.title) + '" পড়ে AI পরীক্ষায় আসার মতো <b>গুরুত্বপূর্ণ</b> MCQ (উত্তর + ব্যাখ্যা সহ) বানাবে — SSC/HSC/ভর্তি/BCS-এ আসে এমন প্রশ্ন। বেশি প্রশ্ন (৪০-৫০) কয়েক ধাপে তৈরি হয়, একটু বেশি সময় লাগে। বড় PDF হলে বেশি প্রশ্ন পাওয়া যায়।</p><label for="gN">কয়টা প্রশ্ন?</label><select id="gN"><option>10</option><option selected>20</option><option>30</option><option>40</option><option>50</option></select>' +
 '<label for="gF" style="margin-top:10px">🎯 নির্দিষ্ট অধ্যায়/টপিক/পৃষ্ঠা (optional)</label><input type="text" id="gF" placeholder="খালি রাখলে পুরো PDF থেকে সবচেয়ে গুরুত্বপূর্ণ প্রশ্ন">' +
@@ -3015,7 +3039,9 @@ function paneControl() {
 const d = T.data, f = Object.assign({ qbOn: true, pdfOn: true, autoExp: true, stuGen: true, aiChat: true, profiles: true, courseOn: true, engOn: true, studyOn: true, guardOn: true, homeChat: true, matesOn: true, autoGuard: false, approval: false, sections: ['ssc', 'hsc', 'admission', 'bcs'] }, d.flags || {});
 const row = (k, on, title, sub) => '<label class="ctl"><input type="checkbox" data-fl="' + k + '"' + (on ? ' checked' : '') + '><div><b>' + title + '</b><span>' + sub + '</span></div></label>';
 setTimeout(secCard, 0);
-document.getElementById('pane').innerHTML = '<div class="card" style="max-width:820px;margin-bottom:18px"><h2>⚙️ ওয়েবসাইট কন্ট্রোল</h2><p class="mute small" style="margin:6px 0 6px">পুরো ওয়েবসাইট আপনার হাতে। টিক দিলে চালু, টিক তুললে বন্ধ। সাথে সাথে Save হয়।</p>' +
+document.getElementById('pane').innerHTML =
+'<div class="card" style="max-width:820px;margin-bottom:18px"><h2>🏷️ নাম সেভ করুন</h2><p class="mute small" style="margin:6px 0 12px">নাম বদলিয়ে Save Name চাপলেই এটি স্থায়ীভাবে Database-এ সেভ হবে। Refresh/Login/Browser বন্ধেও থাকবে।</p><div class="f2"><div><label for="controlBrand">ওয়েবসাইটের নাম</label><input type="text" id="controlBrand" value="' + esc(SITE.brand || 'Online Exam') + '" placeholder="উদাহরণ: Online Exam"></div><div><label for="controlName">শিক্ষকের নাম</label><input type="text" id="controlName" value="' + esc(SITE.name || '') + '" placeholder="উদাহরণ: Nayem Sheikh"></div></div><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn warm" id="saveControlName">Save Name ✓</button></div></div>' +
+'<div class="card" style="max-width:820px;margin-bottom:18px"><h2>⚙️ ওয়েবসাইট কন্ট্রোল</h2><p class="mute small" style="margin:6px 0 6px">পুরো ওয়েবসাইট আপনার হাতে। টিক দিলে চালু, টিক তুললে বন্ধ। সাথে সাথে Save হয়।</p>' +
 '<h3 style="margin:14px 0 0">সেকশন (Student রা কোনগুলো দেখবে)</h3>' + SECTIONS.filter(([k]) => k !== 'other').map(([k, ic, l]) => row('sec:' + k, f.sections.includes(k), ic + ' ' + l, l + ' এর পরীক্ষা আর PDF দেখাবে')).join('') +
 '<h3 style="margin:18px 0 0">ফিচার</h3>' +
 row('aiOn', d.aiOn, '🤖 AI (সব AI ফিচার)', 'বন্ধ করলে কোনো AI কাজ করবে না' + (d.aiKey ? '' : ' · ⚠ আগে "🤖 AI" ট্যাবে key দিন')) +
@@ -3037,6 +3063,22 @@ row('approval', f.approval, '🔐 নতুন student কে আমি Accept �
 row('guardOn', f.guardOn, '👪 অভিভাবক পেজ', 'অভিভাবক সন্তানের রোল + PIN দিয়ে সব মার্ক, অবস্থান আর অগ্রগতির গ্রাফ দেখবেন') +
 row('autoGuard', f.autoGuard, '📧 পরীক্ষা শেষ হলেই মার্ক অভিভাবকের কাছে অটো যাবে', 'Student প্রোফাইলে অভিভাবকের ইমেইল দিলে, পরীক্ষা জমা দেওয়ার সাথে সাথে মার্ক ইমেইলে চলে যাবে (Gmail দিনে ~১০০টা)। বন্ধ থাকলে 📊 Results থেকে নিজে পাঠাতে পারবেন (WhatsApp / SMS / ইমেইল)।') + '</div>' +
 '<div class="card" style="max-width:820px"><h3>আরো যা যা আপনি নিয়ন্ত্রণ করেন</h3><ul style="margin:8px 0 0;padding-left:20px;line-height:1.9"><li>📋 My exams: পরীক্ষা Open/Close, Edit, Duplicate, Delete, নোটিশ</li><li>📊 Results: মার্ক দেওয়া, Retake, 💬 মেসেজ, রেজাল্ট Copy</li><li>📚 PDF: PDF যোগ/মুছা, AI প্রশ্ন, প্রশ্ন মুছা, Exam বানানো</li><li>👥 Students: Block/Unblock, PIN reset</li><li>👤 My profile: নাম, ছবি, ফোন, ইমেইল, পড়াশোনা</li></ul></div>';
+document.getElementById('saveControlName').onclick = async ev => {
+const brand = document.getElementById('controlBrand').value.trim();
+const name = document.getElementById('controlName').value.trim();
+if (!brand) return toast('ওয়েবসাইটের নাম লিখুন');
+ev.target.disabled = true;
+try {
+const s = {};
+['name','role','org','about','contact','phone','whatsapp','email','education','brand','aiName','quotes','bkash','nagad','rocket','payNote'].forEach(k => { s[k] = k === 'brand' ? brand : k === 'name' ? name : (SITE[k] == null ? '' : SITE[k]); });
+const out = await api('saveSite', PW, s);
+SITE = Object.assign(SITE, out || s);
+applySite();
+store.set('site', SITE);
+toast('নাম স্থায়ীভাবে সেভ হয়েছে ✓');
+} catch (er) { toast(er.message); }
+ev.target.disabled = false;
+};
 document.querySelectorAll('[data-fl]').forEach(c => c.onchange = async () => {
 const k = c.dataset.fl, o = {};
 if (k.startsWith('sec:')) { const set = new Set(f.sections); c.checked ? set.add(k.slice(4)) : set.delete(k.slice(4)); f.sections = SECTIONS.map(x => x[0]).filter(x => set.has(x)); o.sections = f.sections; }
